@@ -70,13 +70,43 @@ function puzzleOrder(a,b){
   if(numeric(a)!==numeric(b))return numeric(a)?-1:1;
   return (numeric(a)?Number(a.number)-Number(b.number):a.heading.localeCompare(b.heading,'en',{numeric:true}))||a.pieces.localeCompare(b.pieces,'en',{numeric:true})||a.title.localeCompare(b.title,'en',{numeric:true});
 }
+// The anchor always opens the original. Only the inline image is resized.
+function cardPreview(p,cover){
+  if(p.owned && cover.startsWith(imgUrl('images/')))
+    return imgUrl('images/thumbnails/'+p.id+'.webp');
+  if(cover.startsWith('https://wasgij.com/cdn/shop/files/')){
+    const url=new URL(cover);
+    url.searchParams.set('width','768');
+    return url.href;
+  }
+  return cover;
+}
+function recoverCover(img){
+  const link=img.closest('a');
+  // First retry the original, then use the owned box if the reference fails.
+  if(img.src!==link.href){
+    img.src=link.href;
+    return;
+  }
+  const fallback=img.dataset.fallback;
+  const note=img.closest('.card').querySelector('.artwork-source');
+  if(fallback && img.src!==fallback){
+    link.href=fallback;
+    img.src=fallback;
+    if(note)note.textContent='Archive box photograph';
+  }else{
+    link.removeAttribute('href');
+    if(note)note.remove();
+    link.textContent='Box image unavailable';
+  }
+}
 function card(p){
   const box=p.photos.find(x=>x.includes('/box/')),fallback=box?imgUrl(box):'';
   const cover=p.hintBox||fallback;
   const completed=p.photos.filter(x=>x.includes('/puzzle/'));
   const partial=/partial/i.test(p.status);
   return '<article class="card"><a class="cover" '+(cover?'href="'+esc(cover)+'" target="_blank" rel="noopener"':'')+'>'+
-    (cover?'<img loading="lazy" data-fallback="'+esc(fallback)+'" src="'+esc(cover)+'" alt="'+esc(p.title)+' box artwork">':'<span>Box image unavailable</span>')+
+    (cover?'<img loading="lazy" decoding="async" data-fallback="'+esc(fallback)+'" src="'+esc(cardPreview(p,cover))+'" alt="'+esc(p.title)+' box artwork">':'<span>Box image unavailable</span>')+
     '</a><div class="body"><span class="badge '+(p.done&&!partial?'done':'')+'">'+esc(p.status)+'</span><h4>'+esc(p.heading)+'</h4><div class="meta">'+esc(p.pieces)+(p.pieces==='Unknown'?' piece count':' pieces')+' · '+esc(p.series)+(p.itemNumber?' · Item '+esc(p.itemNumber):'')+'</div>'+
     (p.hintBox&&!p.hintBox.includes('/images/puzzle/')?'<div class="meta artwork-source">Reference artwork</div>':'')+
     '<div class="photos">'+completed.map((path,i)=>'<a href="'+esc(imgUrl(path))+'" target="_blank" rel="noopener">View completed photo'+(completed.length>1?' '+(i+1):'')+' ↗</a>').join('')+'</div></div></article>';
@@ -96,17 +126,8 @@ function render(){
       }).join('')+'</section>';
   }).join(''):'<div class="empty">No puzzles match your filters.</div>';
   for(const img of container.querySelectorAll('.cover img')){
-    const handle=()=>{
-      const fallback=img.dataset.fallback;
-      if(fallback&&img.src!==fallback){
-        img.closest('a').href=fallback;img.src=fallback;
-        const note=img.closest('.card').querySelector('.artwork-source');if(note)note.textContent='Archive box photograph';
-      }else{
-        const link=img.closest('a');link.removeAttribute('href');const note=link.closest('.card').querySelector('.artwork-source');if(note)note.remove();link.textContent='Box image unavailable';
-      }
-    };
-    img.addEventListener('error',handle);
-    if(img.complete&&!img.naturalWidth)handle();
+    img.addEventListener('error',()=>recoverCover(img));
+    if(img.complete&&!img.naturalWidth)recoverCover(img);
   }
 }
 async function init(){
