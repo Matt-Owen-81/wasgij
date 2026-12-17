@@ -81,13 +81,14 @@ function puzzleOrder(a,b){
 function card(p){
   const box=p.photos.find(x=>x.includes('/box/')),fallback=box?imgUrl(box):'';
   const jubileeReference=p.type==='15th Anniversary'&&p.number==='00'&&p.pieces==='2x1000'?'images/puzzle/Wasgij%20-%2015th%20Anniversary%20-%20No.00%20(2x1000)%20-%20Reference.jpg':'';
-  const cover=jubileeReference?imgUrl(jubileeReference):p.hintBox||fallback;
+  const imagineReference=p.type==='Imagine…'&&p.number==='02'&&p.pieces==='1000'?'images/hints/Wasgij%20-%20Imagine%E2%80%A6%20-%20No.02%20(1000)%20-%20Hint3.jpg':'';
+  const cover=imagineReference?imgUrl(imagineReference):jubileeReference?imgUrl(jubileeReference):p.hintBox||fallback;
   const completed=p.photos.filter(x=>x.includes('/puzzle/'));
   const partial=/partial/i.test(p.status);
   return '<article class="card"><a class="cover" '+(cover?'href="'+esc(cover)+'" target="_blank" rel="noopener"':'')+'>'+
     (cover?'<img loading="lazy" data-fallback="'+esc(fallback)+'" src="'+esc(cover)+'" alt="'+esc(p.title)+' box artwork">':'<span>Box image unavailable</span>')+
     '</a><div class="body"><span class="badge '+(p.done&&!partial?'done':'')+'">'+esc(p.status)+'</span><h4>'+esc(p.heading)+'</h4><div class="meta">'+esc(p.pieces)+(p.pieces==='Unknown'?' piece count':' pieces')+' · '+esc(p.series)+(p.itemNumber?' · Item '+esc(p.itemNumber):'')+'</div>'+
-    (p.hintBox?'<div class="meta artwork-source">Reference artwork</div>':'')+
+    (imagineReference||p.hintBox?'<div class="meta artwork-source">Reference artwork</div>':'')+
     '<div class="photos">'+completed.map((path,i)=>'<a href="'+esc(imgUrl(path))+'" target="_blank" rel="noopener">View completed photo'+(completed.length>1?' '+(i+1):'')+' ↗</a>').join('')+'</div></div></article>';
 }
 function render(){
