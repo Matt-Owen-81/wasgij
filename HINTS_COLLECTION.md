@@ -992,7 +992,9 @@ Manufacturer item number: 19106. Shared promotional image showing all three elec
 
 Manufacturer item number: 19132.
 
-<a href="http://www.wasgij.co.uk/images/uploads/puzzles/Wasgij_Imagine_2_Thumbnail.png"><img src="http://www.wasgij.co.uk/images/uploads/puzzles/Wasgij_Imagine_2_Thumbnail.png" alt="If The Wheel Had Not Been Invented reference image" width="250"></a>
+<!-- Historical official artwork: http://www.wasgij.co.uk/images/uploads/puzzles/Wasgij_Imagine_2_Thumbnail.png -->
+
+**Reference artwork:** Hint 3 from the owned box reverse (shown below).
 
 **Hints:** Hints 1 and 2 unavailable. Hint 3 supplied from the owned box reverse.
 
