@@ -14,7 +14,7 @@ Personal archive of owned Wasgij jigsaws and photographs of completed puzzles.
 
 ## Inventory
 
-Current inventory (based on the image filenames): **111 owned**, **59 completed**, **52 not yet completed** (including partial sets in completed, following the existing photo-based counting convention).
+Current inventory (based on the image filenames): **112 owned**, **60 completed**, **52 not yet completed** (including partial sets in completed, following the existing photo-based counting convention).
 
 Every distinct combination of **series + number + piece count** with a box image is one owned puzzle. A matching finished-puzzle image marks it completed. A `2x1000` edition contains one 1000-piece standard puzzle and one 1000-piece puzzle reproducing the box image; it still counts as one owned entry. Multiple photos of the same puzzle count once. The Jubilee special has both puzzles completed, with two standard photographs archived (second completed 2026-11-22). Original No.21 Football Fever! (2x1000) is partially completed (1 of 2); puzzle 2 is complete and puzzle 1 remains unfinished; the completed second puzzle is archived as Puzzle2.jpg (the original Puzzle1.jpg was renamed). Partial sets with standard photos count once in the photo-based completed total. Completion is inferred from file presence, not independently verified from the photograph.
 
