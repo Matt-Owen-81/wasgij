@@ -64,6 +64,12 @@ The separate [catalogue CSV](catalogue.csv) began with **173 distinct listings**
 
 This is a **growing reference catalogue, not a guaranteed complete official history**: the official archive may omit historical editions, special releases, or listings not present in those pages. Some original editions have different piece counts from modern reissues. Do not automatically treat catalogue entries as owned or completed, and do not change archive image filenames solely to match official titles.
 
+## Automated checks
+
+Run `node scripts/validate.mjs` from the repository root with Node.js 24. No package installation is required. The same command runs on pull requests targeting main, including drafts. A missing photo fails the check until the matching JPEG is pushed to the feature branch. Check the Actions log for the affected file or edition.
+
+The checks compare both CSVs, archived filenames, illustrated entries, hint references and summary totals. They exercise the website's data loading and filters with a simulated document. Review actual photographs, external artwork and browser layout manually. When changing Markdown structure, CSV columns or filter markup, update the corresponding checks in `scripts/` together.
+
 ## Archive workflows
 
 Start a feature branch from main. Open a draft pull request against main and verify uploaded evidence before manual merge.

@@ -1,0 +1,82 @@
+import vm from 'node:vm';
+
+// Run the site's own code against a minimal DOM and local data, without HTTP requests.
+export async function checkSite(read, known, owned, check, files) {
+  const html = read('index.html');
+  const elements = new Map();
+  const get = id => {
+    if (!elements.has(id)) elements.set(id,{
+      value:'', innerHTML:'', querySelectorAll:()=>[],
+      addEventListener(event,fn) { this[event] = fn; }
+    });
+    return elements.get(id);
+  };
+  for (const id of ['ownership','status']) {
+    const select = html.split('<select id="'+id+'"')[1].split('</select>')[0];
+    get(id).value = (select.match(/<option value="([^"]+)" selected/) || select.match(/<option value="([^"]+)"/))[1];
+  }
+  let boxes;
+  function options(selector) {
+    if (selector==='#nav button') return [];
+    boxes ??= [...get('piece-options').innerHTML.matchAll(/data-group value="([^"]+)"( checked)?/g)]
+      .map(m=>({value:m[1],checked:Boolean(m[2])}));
+    return selector.endsWith(':checked') ? boxes.filter(b=>b.checked) : boxes;
+  }
+  const context = vm.createContext({
+    URL, document:{baseURI:'https://example.invalid/',getElementById:get,querySelectorAll:options},
+    fetch:async path=>({ok:true,text:async()=>read(path)})
+  });
+  const script = html.split('<script>')[1].split('</script>')[0];
+  await vm.runInContext(script,context,{timeout:5000});
+  const puzzles = vm.runInContext('puzzles',context);
+  const collection = get('collection');
+  const cards = () => (collection.innerHTML.match(/<article class="card">/g)||[]).length;
+  const rows = [...known,...owned.filter(o=>!known.some(k=>k.id===o.id))];
+  check(get('ownership').value==='owned' && cards()===owned.length,'Website default ownership');
+  check(puzzles.length===rows.length && boxes?.every(b=>b.checked),'Website join or initial piece filters');
+  for (const r of rows) {
+    const o = owned.find(x=>x.id===r.id);
+    const p = puzzles.find(x=>x.type===r.s && x.number===r.n && x.title===r.t && x.pieces===(r.canonical||'Unknown'));
+    check(p && p.owned===Boolean(o) && p.done===Boolean(o?.done) && p.group===r.group &&
+      p.series===r.display && (p.itemNumber||'')===r.item,'Website edition '+r.id);
+  }
+  function test(label,expected) {
+    get('search').input();
+    check(cards()===expected,'Website '+label+' expected '+expected+' cards, got '+cards());
+  }
+  const done = owned.filter(o=>o.done).length;
+  for (const [status,n] of [['completed',done],['remaining',owned.length-done],['partial',owned.filter(o=>o.partial).length]]) {
+    get('status').value=status;
+    test(status,n);
+  }
+  get('ownership').value='unowned';
+  get('ownership').change();
+  test('unowned',rows.length-owned.length);
+  get('ownership').value='all';
+  test('all',rows.length);
+  for (const m of collection.innerHTML.matchAll(/https:\/\/example\.invalid\/(images\/[^"]+)/g))
+    check(files.has(decodeURIComponent(m[1])),'Website missing image '+m[1]);
+  const all = get('all-pieces');
+  all.checked=false;
+  get('pieces').change({target:all});
+  test('none selected',0);
+  for (const box of boxes) {
+    box.checked=true;
+    get('pieces').change({target:box});
+    test(box.value,rows.filter(r=>r.group===box.value).length);
+    check(all.indeterminate===(boxes.length>1),'Select-all state '+box.value);
+    box.checked=false;
+  }
+  all.checked=true;
+  get('pieces').change({target:all});
+  test('select all',rows.length);
+  for (const s of new Set(rows.map(r=>r.display))) {
+    get('nav').click({target:{tagName:'BUTTON',dataset:{series:s}}});
+    test(s,rows.filter(r=>r.display===s).length);
+  }
+  get('nav').click({target:{tagName:'BUTTON',dataset:{series:'All'}}});
+  for (const r of known.filter(r=>r.item)) {
+    get('search').value=r.item;
+    test('item '+r.item,1);
+  }
+}
