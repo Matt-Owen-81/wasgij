@@ -8,8 +8,8 @@ An illustrated index of my owned Wasgij puzzles. [Inventory CSV](inventory.csv) 
 | --- | ---: | ---: | ---: |
 | 150 pieces | 5 | 5 | 0 |
 | 500 pieces | 1 | 1 | 0 |
-| 1000 pieces | 105 | 53 | 52 |
-| **Total** | 111 | 59 | 52 |
+| 1000 pieces | 106 | 54 | 52 |
+| **Total** | 112 | 60 | 52 |
 
 | Type (display series) | Owned | Completed | Remaining |
 | --- | ---: | ---: | ---: |
@@ -17,10 +17,10 @@ An illustrated index of my owned Wasgij puzzles. [Inventory CSV](inventory.csv) 
 | Back to… | 2 | 2 | 0 |
 | Christmas | 13 | 4 | 9 |
 | Destiny | 28 | 13 | 15 |
-| Imagine… | 1 | 0 | 1 |
+| Imagine… | 2 | 1 | 1 |
 | Mystery | 21 | 12 | 9 |
 | What if… | 1 | 0 | 1 |
-| **Total** | 111 | 59 | 52 |
+| **Total** | 112 | 60 | 52 |
 
 The 1000-piece group includes multi-puzzle editions (2x1000 and 3x1000) and Original No.22 (1500 pieces). The 500-piece edition is listed separately to preserve its identity. The 15th Anniversary special is displayed under Destiny, as in the hints collection; its archive type remains unchanged. Counts follow inventory completion (one entry per owned edition), including Football Fever! and the Jubilee special with standard completed photos. The Jubilee's second puzzle was completed on 2026-11-22; both standard puzzle photographs are archived.
 
@@ -1850,6 +1850,28 @@ The 1000-piece group includes multi-puzzle editions (2x1000 and 3x1000) and Orig
 **Box photograph**
 
 <a href="images/box/Wasgij%20-%20Imagine%E2%80%A6%20-%20No.01%20(1000)%20-%20Box.jpg"><img src="images/box/Wasgij%20-%20Imagine%E2%80%A6%20-%20No.01%20(1000)%20-%20Box.jpg" alt="...If Labour wins the General Election! box" width="50%"></a>
+
+---
+
+##### No.02 — If The Wheel Had Not Been Invented
+
+| Field | Value |
+| --- | --- |
+| Type | Imagine… |
+| Number | 02 |
+| Title | If The Wheel Had Not Been Invented |
+| Number of pieces | 1000 |
+| Status | **Completed** |
+
+**Box photograph**
+
+<a href="images/box/Wasgij%20-%20Imagine%E2%80%A6%20-%20No.02%20(1000)%20-%20Box.jpg"><img src="images/box/Wasgij%20-%20Imagine%E2%80%A6%20-%20No.02%20(1000)%20-%20Box.jpg" alt="If The Wheel Had Not Been Invented box" width="50%"></a>
+
+**Completed puzzle photograph**
+
+[![If The Wheel Had Not Been Invented completed puzzle](images/puzzle/Wasgij%20-%20Imagine%E2%80%A6%20-%20No.02%20(1000)%20-%20Puzzle.jpg)](images/puzzle/Wasgij%20-%20Imagine%E2%80%A6%20-%20No.02%20(1000)%20-%20Puzzle.jpg)
+
+**Notes:** Free Wasgij Mini Colouring Book edition.
 
 ---
 
