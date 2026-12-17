@@ -9,7 +9,7 @@ function replaceRegion(text, name, content) {
 
 const completed = rows => rows.filter(r=>r.done).length;
 function summary(heading, groups, rows) {
-  const lines = ['| '+heading+' | Owned | Completed | Remaining |','| --- | ---: | ---: | ---: |'];
+  const lines = ['| '+heading+' | Ever owned | Completed | Remaining |','| --- | ---: | ---: | ---: |'];
   for (const [name,items] of [...groups,['**Total**',rows]]) {
     const count = completed(items);
     lines.push('| '+name+' | '+items.length+' | '+count+' | '+(items.length-count)+' |');
@@ -51,8 +51,8 @@ export function generate(readme, collection, owned, catalogue) {
   const known = new Map([...catalogue.values()].map(r=>[r.uid,r]));
   const n = owned.length, done = completed(owned);
   const unowned = known.size-owned.filter(r=>known.has(r.uid)).length;
-  const stats = '**'+n+' owned** out of **'+known.size+' known editions**, with **'+unowned+
-    ' not owned**. Of the owned boxes, **'+done+' count towards completion ('+(100*done/n).toFixed(1)+
+  const stats = '**'+n+' ever owned** out of **'+known.size+' known editions**, with **'+unowned+
+    ' never owned**. Of the archived boxes, **'+done+' count towards completion ('+(100*done/n).toFixed(1)+
     '%)** and **'+(n-done)+' have no standard completion photo**. Partial sets count once. The catalogue grows as editions are verified.';
   const partial = owned.filter(r=>r.partial).map(r=>r.display+' No.'+r.n+' '+r.t+' ('+r.progress+')');
   readme = replaceRegion(readme,'statistics',stats+(partial.length?'\n\n**Partially completed** — '+partial.join(', '):''));

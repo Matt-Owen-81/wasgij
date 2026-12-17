@@ -18,7 +18,7 @@ test('preserves prose, records numbered photos and counts partial sets once',()=
   const result = generate(readme,collection,[box],catalogue);
   assert.match(result.readme,/^Manual introduction/);
   assert.match(result.readme,/Manual footer$/);
-  assert.match(result.readme,/1 owned.*2 known editions.*1 not owned/);
+  assert.match(result.readme,/1 ever owned.*2 known editions.*1 never owned/);
   assert.match(result.collection,/Manual commentary/);
   assert.match(result.collection,/Partial - 1 of 2 complete/);
   assert.match(result.collection,/Keep this note/);

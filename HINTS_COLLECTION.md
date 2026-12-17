@@ -2,7 +2,7 @@
 
 Start with the **box image**. Most puzzles have two hints where available. Pieces of Evidence groups six hints by component. Advent calendars show artwork only. Shared artwork has one entry across editions, including Retro reissues. Distinct owned 150-piece designs have separate entries and use archive photographs where needed.
 
-The two Volume 1 collector's boxes are documented in the [illustrated collection](PUZZLE_COLLECTION.md) without dedicated hint sets. See the [catalogue](catalogue.csv) for editions and the [inventory](inventory.csv) for ownership. Historical verification comments in the Markdown source preserve prior checks and notes. They describe the earlier review, so current artwork and availability are shown in each entry.
+The two Volume 1 collector's boxes are documented in the [illustrated collection](PUZZLE_COLLECTION.md) without dedicated hint sets. See the [catalogue](catalogue.csv) for editions and the [inventory](inventory.csv) for current and past ownership. Historical verification comments in the Markdown source preserve prior checks and notes. They describe the earlier review, so current artwork and availability are shown in each entry.
 
 ## Jump to a series
 

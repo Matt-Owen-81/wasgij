@@ -1,12 +1,12 @@
 # Wasgij puzzle collection
 
-Personal archive of owned Wasgij jigsaws and photographs of completed puzzles.
+**Owned means owned or previously owned.** I pass puzzles on after completing them. The archive keeps each box, its photographs and its completion record permanently. The totals describe collection history, not what is on the shelf today.
 
 ## Collection at a glance
 
 <!-- BEGIN GENERATED statistics -->
 
-**112 owned** out of **177 known editions**, with **65 not owned**. Of the owned boxes, **60 count towards completion (53.6%)** and **52 have no standard completion photo**. Partial sets count once. The catalogue grows as editions are verified.
+**112 ever owned** out of **177 known editions**, with **65 never owned**. Of the archived boxes, **60 count towards completion (53.6%)** and **52 have no standard completion photo**. Partial sets count once. The catalogue grows as editions are verified.
 
 **Partially completed** — Original No.21 Football Fever! (1 of 2)
 
@@ -32,6 +32,8 @@ Personal archive of owned Wasgij jigsaws and photographs of completed puzzles.
 
 ## Inventory
 
+Keep `Owned=Yes` after disposal. Never delete an archive entry or its evidence just because the physical puzzle has gone. Completion still requires a standard photograph. Partial sets count once, and remaining means no standard completion photo.
+
 Identify an edition by **series + number + piece count**, distinguishing genuine artwork variants by title and manufacturer item number where available, as with Imagine… No.01. Count each distinct owned box once. A matching finished-puzzle image marks it completed. A `2x1000` edition contains one 1000-piece standard puzzle and one 1000-piece puzzle reproducing the box image; it still counts as one owned entry. Multiple photos of the same puzzle count once. The Jubilee special has both puzzles completed, with two standard photographs archived (second completed 2026-11-22). The archived second puzzle of Original No.21 Football Fever! uses Puzzle2.jpg following its rename from Puzzle1.jpg. Partial sets with standard photos count once in the photo-based completed total. Completion is inferred from file presence, not independently verified from the photograph.
 
 The inventory records `Series`, `Number`, `Title`, `Piece Count`, `Owned`, `Completed`, `Notes`, `Puzzle ID`, `Box Photo`, `Puzzle Photos` and `Progress`. Unknown titles remain blank until confirmed.
@@ -46,14 +48,14 @@ Use two digits for numeric numbers below 10. Descriptive identifiers (e.g. `No.V
 
 ## Website and hints
 
-The [website](https://matt-owen-81.github.io/wasgij/) defaults to owned puzzles and can also display known unowned catalogue editions. The [illustrated collection](PUZZLE_COLLECTION.md) remains owned-only. [Hints](HINTS_COLLECTION.md) distinguishes historical 150-piece artwork; missing official hints are explicitly marked. GitHub Pages publishes main/root with Actions enabled and `.nojekyll`.
+The [website](https://matt-owen-81.github.io/wasgij/) defaults to **Owned or previously owned** and can also display editions never owned. The [illustrated collection](PUZZLE_COLLECTION.md) remains owned-only. [Hints](HINTS_COLLECTION.md) distinguishes historical 150-piece artwork; missing official hints are explicitly marked. GitHub Pages publishes main/root with Actions enabled and `.nojekyll`.
 
 ### Browsing and shopping
 
 - **Collection progress** shows ownership and completion by series across the full archive. Left means owned boxes without a standard completion photo. A partial set counts once towards completion. The individual puzzle count includes each component inside a set, regardless of completion.
-- **Shopping list** opens unowned editions in compact view. Filter by artwork to avoid buying the same design in a different edition. Matching artwork links to the owned edition. This compares Artwork IDs across known editions only. Return to **Collection** to restore the previous view.
+- **Shopping list** opens editions never owned in compact view. Passing a puzzle on never puts it back on the shopping list. Filter by artwork to avoid buying the same design in a different edition. Matching artwork links to the owned edition. This compares Artwork IDs across known editions only. Return to **Collection** to restore the previous view.
 - Search by title, item number, ID or a series and number such as `Original 21`. A search such as `Retro Original 1` looks up the base series and number. It does not establish that every result had a Retro release. A standalone `Retro` search finds references labelled Retro in the artwork URL.
-- Each W number links to one edition. **Copy view link** includes the filters, layout and search text. **Remember filters on this device** is optional and uses browser storage. A shared URL takes precedence. Uncheck the option to remove saved preferences, or use **Reset filters** to return to Owned with all sizes selected.
+- Each W number links to one edition. **Copy view link** includes the filters, layout and search text. **Remember filters on this device** is optional and uses browser storage. A shared URL takes precedence. Uncheck the option to remove saved preferences, or use **Reset filters** to return to Owned or previously owned with all sizes selected.
 
 ### How the website reads the archive
 
@@ -129,7 +131,7 @@ Start a feature branch from main. Open a draft pull request against main and ver
 flowchart TD
     A[New box photograph received] --> B[Enhance photo and confirm series, number and piece count]
     B --> C[Check archive identity and artwork variant]
-    C --> D{Already owned?}
+    C --> D{Ever owned?}
     D -->|Yes| E[Flag duplicate; do not add a second inventory row]
     D -->|No| F[Look up series, number and edition in catalogue.csv]
     F --> G{Title found in catalogue?}

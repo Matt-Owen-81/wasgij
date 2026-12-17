@@ -43,6 +43,7 @@ export async function checkSite(read, known, owned, check, files) {
     return;
   }
   const cards = () => (collection.innerHTML.match(/<article class="card">/g)||[]).length;
+  check(html.includes('value="owned">Owned or previously owned') && html.includes('value="unowned">Never owned'),'Historical ownership labels');
   const rows = [...known,...owned.filter(o=>!known.some(k=>k.id===o.id))];
   check(get('ownership').value==='owned' && cards()===owned.length,'Website default ownership');
   check(puzzles.length===rows.length && boxes?.every(b=>b.checked),'Website join or initial piece filters');
@@ -194,14 +195,14 @@ export async function checkSite(read, known, owned, check, files) {
   get('shop').click();
   test('shopping',missing.length);
   check(collection.className==='compact' && !get('shopping-panel').hidden,'Shopping layout');
-  check((collection.innerHTML.match(/Artwork already owned/g)||[]).length===repeat.length,'Shared designs marked');
+  check((collection.innerHTML.match(/Artwork owned now or previously/g)||[]).length===repeat.length,'Shared designs marked');
   get('design').value='shared';
   get('design').change();
   test('already owned artwork',repeat.length);
   get('design').value='new';
   get('design').change();
   test('new artwork',missing.length-repeat.length);
-  check(!collection.innerHTML.includes('Artwork already owned'),'Exclude shared artwork');
+  check(!collection.innerHTML.includes('Artwork owned now or previously'),'Exclude shared artwork');
   get('browse').click();
   test('leave shopping',owned.length);
   check(collection.className==='' && get('shopping-panel').hidden,'Restored collection');

@@ -187,8 +187,8 @@ for (const block of md.split(/(?=^#{3,5} )/m)) {
 }
 for (const r of owned) check(seen.has(r.id),'Missing collection entry '+r.id);
 const done = owned.filter(r=>r.done).length;
-for (const phrase of [owned.length+' owned',known.length+' known editions',
-  known.filter(r=>!inventory.has(r.id)).length+' not owned',
+for (const phrase of [owned.length+' ever owned',known.length+' known editions',
+  known.filter(r=>!inventory.has(r.id)).length+' never owned',
   done+' count towards completion ('+(done*100/owned.length).toFixed(1)+'%)',
   (owned.length-done)+' have no standard completion photo']) {
   check(readme.includes('**'+phrase+'**'),'README expected '+phrase);
