@@ -1,7 +1,10 @@
 // Run from the repository root with Node 22+. No network or dependencies.
+import {generate} from './generate.mjs';
 import fs from 'node:fs';
 import {checkSite} from './site-check.mjs';
 
+const write = process.argv.includes('--write');
+if (process.argv.slice(2).some(arg=>arg!=='--write')) throw Error('Usage: node scripts/validate.mjs [--write]');
 const read = path => fs.readFileSync(path, 'utf8').replaceAll('\r\n', '\n');
 const errors = [];
 function check(ok, message) {
@@ -61,6 +64,7 @@ function table(path, columns) {
       check(!(s==='Christmas' && n==='10') || p==='2x1000',where+' incorrect Christmas 10 edition');
     } else {
       check(p && a==='Yes' && ['Yes','No'].includes(b),where+' invalid ownership/completion or missing pieces');
+      row.notes = c;
       row.done = b==='Yes';
       [row.boxPath,row.photoPaths,row.progress] = extra;
       const [count,total] = row.progress.split(' of ').map(Number);
@@ -100,6 +104,7 @@ for (const r of owned) {
   r.photos = [...files].filter(f=>f.startsWith(stem) && /^Puzzle\d*\.jpg$/.test(f.slice(stem.length)));
   check(r.boxPath===r.box && r.photoPaths.split('|').filter(Boolean).sort(natural).join('|')===
     [...r.photos].sort(natural).join('|'),'Wrong inventory photo paths '+r.id);
+  r.photos.sort(natural);
   r.photos.forEach(f=>photos.add(f));
   check(r.done===Boolean(r.photos.length),'Standard photo / completion mismatch '+r.id);
 }
@@ -110,7 +115,15 @@ for (const f of files) {
     check(photos.has(f),'Unmatched puzzle '+f);
 }
 
-const md = read('PUZZLE_COLLECTION.md'), hints = read('HINTS_COLLECTION.md');
+// Check the proposed documents in memory before writing either of them.
+const original = {readme:read('README.md'),collection:read('PUZZLE_COLLECTION.md')};
+const generated = generate(original.readme,original.collection,owned,catalogue);
+const paths = {readme:'README.md',collection:'PUZZLE_COLLECTION.md'};
+const changed = Object.keys(paths).filter(k=>generated[k]!==original[k]);
+if (!write) for (const k of changed)
+  check(false,paths[k]+' is stale. Run node scripts/validate.mjs --write and review the diff.');
+const {readme,collection:md} = write ? generated : original;
+const hints = read('HINTS_COLLECTION.md');
 const local = body => [...body.matchAll(/(?:src="|href="|\()(images\/[^"\n]*?\.jpg)(?="|\))/g)].map(m=>decodeURIComponent(m[1]));
 for (const f of local(md+hints)) check(files.has(f),'Broken local link '+f);
 const artwork = new Map(), artworkIds = new Set();
@@ -158,7 +171,7 @@ for (const block of md.split(/(?=^#{3,5} )/m)) {
   check(r && !seen.has(entry.id),'Unexpected or duplicate collection entry '+line);
   if (!r) continue;
   seen.add(r.id);
-  check(r.p===entry.p && r.t===entry.t && r.display===display && group===r.group && line.endsWith(' — '+r.t),'Wrong grouping or metadata '+line);
+  check(r.p===entry.p && r.t===entry.t && r.display===display && group===r.group && line.endsWith(' — '+(r.t||'Title pending')),'Wrong grouping or metadata '+line);
   const status = field('Status').replaceAll('*','');
   check(r.partial ? r.done && /^Partial/i.test(status) : r.done ? /^Completed/.test(status) : status==='Not completed','Wrong status '+line);
   if (r.progress) check(status.includes(r.progress),'Wrong set progress '+line);
@@ -174,7 +187,6 @@ for (const block of md.split(/(?=^#{3,5} )/m)) {
 }
 for (const r of owned) check(seen.has(r.id),'Missing collection entry '+r.id);
 const done = owned.filter(r=>r.done).length;
-const readme = read('README.md');
 for (const phrase of [owned.length+' owned',known.length+' known editions',
   known.filter(r=>!inventory.has(r.id)).length+' not owned',
   done+' count towards completion ('+(done*100/owned.length).toFixed(1)+'%)',
@@ -199,4 +211,10 @@ console.log(known.length+' editions, '+owned.length+' owned, '+done+' completed,
 if (errors.length) {
   for (const error of errors) console.error('Error: '+error);
   process.exitCode = 1;
-} else console.log('Archive checks passed.');
+} else {
+  if (write) for (const k of changed) {
+    fs.writeFileSync(paths[k],generated[k],'utf8');
+    console.log('Updated '+paths[k]);
+  }
+  console.log('Archive checks passed.');
+}

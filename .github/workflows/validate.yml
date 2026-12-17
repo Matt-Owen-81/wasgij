@@ -20,5 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Test Markdown generation
+        run: node --test scripts/generate.test.mjs
       - name: Validate archive and website
         run: node scripts/validate.mjs
