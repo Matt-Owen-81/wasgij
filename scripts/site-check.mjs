@@ -61,6 +61,34 @@ export async function checkSite(read, known, owned, check, files) {
   get('ownership').value='all';
   test('all editions',rows.length);
   const full = headings();
+  const {card,recoverCover} = vm.runInContext('({card,recoverCover})',context);
+  for (const p of puzzles) {
+    const box = p.photos.find(path=>path.startsWith('images/box/'));
+    const original = p.hintBox || (box && new URL(box,'https://example.invalid/').href);
+    if (!original) continue;
+    const markup = card(p);
+    const link = markup.match(/class="cover" href="([^"]+)"/)?.[1]?.replaceAll('&amp;','&');
+    const preview = markup.match(/<img [^>]*src="([^"]+)"/)?.[1]?.replaceAll('&amp;','&');
+    check(link===original,'Full-size cover link '+p.id);
+    if (p.owned && original.startsWith('https://example.invalid/images/')) {
+      check(preview==='https://example.invalid/images/thumbnails/'+p.id+'.webp','Local preview '+p.id);
+    } else if (original.startsWith('https://wasgij.com/cdn/shop/files/')) {
+      const resized = new URL(original);
+      resized.searchParams.set('width','768');
+      check(preview===resized.href,'Publisher preview '+p.id);
+    } else check(preview===original,'Unexpected artwork change '+p.id);
+  }
+  // Simulate a failed preview, a failed original and a missing archive box.
+  const link = {href:'https://example.org/full.jpg',removeAttribute(){this.href=''}};
+  const note = {remove(){}};
+  const img = {src:'https://example.org/preview.webp',dataset:{fallback:'https://example.org/box.jpg'},
+    closest:selector=>selector==='a'?link:{querySelector:()=>note}};
+  recoverCover(img);
+  check(img.src==='https://example.org/full.jpg' && img.src===link.href,'Retry original');
+  recoverCover(img);
+  check(img.src===img.dataset.fallback && link.href===img.src,'Archive image fallback');
+  recoverCover(img);
+  check(!link.href && link.textContent==='Box image unavailable','Stop after missing box');
   const subset = list => {
     let offset = 0;
     return list.every(h=>{

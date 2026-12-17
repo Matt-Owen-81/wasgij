@@ -21,6 +21,7 @@ Personal archive of owned Wasgij jigsaws and photographs of completed puzzles.
 | [images/box](images/box) | Box photographs; determines which puzzles are **owned** |
 | [images/puzzle](images/puzzle) | Finished-puzzle photographs; determines which puzzles are **completed** |
 | [images/hints](images/hints) | Locally archived hint artwork |
+| [images/thumbnails](images/thumbnails) | WebP website previews only. Excluded from ownership and completion evidence. |
 | [PUZZLE_COLLECTION.md](PUZZLE_COLLECTION.md) | Owned boxes and standard completion photographs |
 | [HINTS_COLLECTION.md](HINTS_COLLECTION.md) | Reference artwork, hints and historical verification notes |
 | [index.html](index.html) | Website source |
@@ -61,6 +62,12 @@ The site reads the two CSVs directly. It joins the inventory to the catalogue by
 | Progress | Optional confirmed component count such as `1 of 2`. Record partial sets here and in Notes. Photo counts alone do not establish component counts. |
 
 Keep IDs through title corrections, reordering and ownership changes. Never recycle a retired ID. Check the series, number, pieces and actual artwork before linking a new purchase to an existing edition. See the legacy exceptions below.
+
+### Website previews
+
+Cards load lazily and open the full-size source when clicked. For Wasgij shop artwork the site requests a 768-pixel width from the publisher. Historical archive URLs remain unchanged. Owned cards with a local primary cover use `images/thumbnails/<Puzzle ID>.webp`. If a preview fails, the site retries the full source, then the archive box when available. Completed photographs are linked directly.
+
+When adding a local primary cover, run `python scripts/thumbnails.py` from the root with Python 3.10+ and Pillow with WebP support. Do this before regenerating the Markdown. Review and commit the new previews with the archive update. Existing files are skipped. If the source changes, review and approve replacement of its preview separately. The script preserves the full frame and aspect ratio, applies EXIF orientation and limits the longest side to 768 pixels without enlarging. It never writes to the source photographs.
 
 ## Maintenance
 
