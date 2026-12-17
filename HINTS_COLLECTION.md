@@ -994,7 +994,11 @@ Manufacturer item number: 19132.
 
 <a href="http://www.wasgij.co.uk/images/uploads/puzzles/Wasgij_Imagine_2_Thumbnail.png"><img src="http://www.wasgij.co.uk/images/uploads/puzzles/Wasgij_Imagine_2_Thumbnail.png" alt="If The Wheel Had Not Been Invented reference image" width="250"></a>
 
-**Hints:** None available.
+**Hints:** Hints 1 and 2 unavailable. Hint 3 supplied from the owned box reverse.
+
+<a href="images/hints/Wasgij%20-%20Imagine%E2%80%A6%20-%20No.02%20(1000)%20-%20Hint3.jpg"><img src="images/hints/Wasgij%20-%20Imagine%E2%80%A6%20-%20No.02%20(1000)%20-%20Hint3.jpg" alt="If The Wheel Had Not Been Invented Hint 3" width="250"></a>
+
+[Archive box photograph](images/box/Wasgij%20-%20Imagine%E2%80%A6%20-%20No.02%20(1000)%20-%20Box.jpg)
 
 ### No.03 — Slumber Party
 
