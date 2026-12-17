@@ -173,3 +173,11 @@ flowchart TD
 
 **Rules:** Only a standard matching completed-puzzle photograph marks an owned puzzle as completed; a restored-only file does not. Multiple photographs count as one completion. If no box image exists, report the unmatched photo rather than adding an owned row. All updates require a feature branch, pull request and manual merge.
 
+## Archive health
+
+[Archive health](https://github.com/Matt-Owen-81/wasgij/actions/workflows/health.yml) runs on pull requests, on the first of each month at 06:17 UTC and on manual dispatch. See the Actions summary and download the JSON report within 60 days. It never changes the archive.
+
+- Pull requests compare tracked images with their base commit. Scheduled and manual reports compare against the first-parent snapshot from 35 days ago, or the earliest available snapshot. Growth measures the checked-in images directory, excluding Git history.
+- A failed decode, format mismatch or difference from the committed blob fails the check. Review replacements, removals, duplicate content, colour issues and unusual dimensions manually. Untagged files have an unknown colour space. Resolution thresholds are advisory.
+- Scheduled and manual runs also check external links from the hints collection and catalogue reference images. Only approved HTTPS hosts are contacted. The checker pauses a host after throttling, access denial or repeated errors. Skipped or unreachable links are warnings. A successful response cannot verify that the artwork is correct.
+- Run `python scripts/health.py` locally with Pillow installed. Add `--links` to include network checks. Keep the resulting `archive-health.json` out of commits. Monitoring does not replace backups.
