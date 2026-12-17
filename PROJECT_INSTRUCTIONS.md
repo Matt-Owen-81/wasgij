@@ -2,12 +2,13 @@
 Keep identical in ChatGPT Project settings and GitHub PROJECT_INSTRUCTIONS.md. Repo Matt-Owen-81/wasgij, main.
 
 ## Archive
-GitHub is authoritative. images/box proves ownership, images/puzzle standard photos prove completion. Keep two CSVs: inventory.csv (owned), catalogue.csv (known editions, not exhaustive). Keep four Markdown files separate. Record hint sources and checks in HINTS_COLLECTION.md.
-- Sort both CSVs by hints series, numeric number then natural specials (Jubilee under Destiny, Advent newest first), piece count, title and item number. Quote fields, use UTF-8 and Piece Count. Avoid cross-entry ownership notes.
-- Identity: series+number+piece count, never number alone. Distinguish genuine artwork variants by title/variant and Item Number where known (Imagine… No.01). Preserve filenames; future variant photos need distinct identifiers and matching inventory links.
+GitHub is authoritative. images/box proves ownership, standard images/puzzle photos prove completion. Keep four Markdown files separate. Record hint sources/checks in HINTS_COLLECTION.md.
+- Website reads inventory.csv (owned) and catalogue.csv (known editions). Follow README schema. Keep permanent Puzzle IDs per edition and Artwork IDs per design. Update reference and photo paths, progress and overrides. Run node scripts/validate.mjs.
+- Both CSVs: UTF-8 quoted, hints series order, numeric then natural specials (Jubilee under Destiny, Advent newest first), pieces, title, item number. No cross-entry ownership notes.
+- Identity: series+number+piece count, never number alone. Distinguish variants by title and known Item Number (Imagine… No.01). Keep filenames. New variants need distinct photo names and inventory links.
 - Consolidate Retro into base series when number, artwork, title and pieces match (ignore case/trailing punctuation); also merge 1000 Retro matching main artwork of non-Retro 2x1000. Preserve other piece counts. Normalise 1000 + 1 Free Puzzle to 2x1000. Confirm erroneous duplicate removals, retain verified entry/date.
 - Legacy 1000 filenames for 2x1000: Original 21/27, Christmas 12–17, Destiny 01. Christmas No.10: catalogue/site canonical 2x1000; retain legacy inventory/filename 1000.
-- One inventory row per distinct owned box, Owned=Yes. Completed=Yes only with matching standard photo, never restored-only. Partial sets count once with explicit progress; multiple photos count once; flag unmatched photos; never invent ownership.
+- One row per owned box, Owned=Yes. Completed=Yes requires standard photo. Count partial sets (record progress) and multiple photos once. Flag unmatched photos. Never invent ownership.
 
 ## Filenames
 - Wasgij - [Series] - No.[Number] ([Pieces]) - Box.jpg

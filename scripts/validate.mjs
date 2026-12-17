@@ -31,23 +31,29 @@ function table(path, columns) {
   const lines = read(path).trimEnd().split('\n');
   const header = ['Series','Number','Title','Piece Count',...columns];
   check(lines.shift()===header.map(x=>'"'+x+'"').join(','),path+' wrong column names/order or encoding');
-  const rows = new Map(), items = new Set();
+  const rows = new Map(), items = new Set(), ids = new Set();
   let previous;
   for (const [index,line] of lines.entries()) {
     const where = path+':'+(index+2);
     const cells = [...line.matchAll(/"((?:[^"]|"")*)"(?:,|$)/g)];
     if (cells.length!==header.length || cells.map(m=>m[0]).join('')!==line || line.endsWith(',')) {
-      check(false,where+' expected seven quoted CSV fields');
+      check(false,where+' expected '+header.length+' quoted CSV fields');
       continue;
     }
-    const [s,n,t,p,a,b,c] = cells.map(m=>m[1].replaceAll('""','"'));
+    const [s,n,t,p,a,b,c,uid,...extra] = cells.map(m=>m[1].replaceAll('""','"'));
     const row = edition(s,n,t,p);
+    row.uid = uid;
+    check(/^W\d{4,}$/.test(uid) && !ids.has(uid),where+' invalid or duplicate Puzzle ID '+uid);
+    ids.add(uid);
     row.item = path==='catalogue.csv' ? c : '';
     check(series.includes(row.display) && n && (!numeric(n)||n.length>=2) && sizes.includes(p),where+' invalid series, number or pieces');
     check(!rows.has(row.id),where+' duplicate edition '+row.id);
     check(!previous || compare(previous,row)<0,where+' incorrect order near '+row.id);
     previous = row;
     if (path==='catalogue.csv') {
+      [row.art,row.reference,row.seriesOverride,row.label] = extra;
+      check(/^A\d{4,}$/.test(row.art),where+' invalid Artwork ID');
+      check((row.seriesOverride||s)===row.display,where+' incorrect display series');
       check(t && a && /^\d{4}-\d\d-\d\d$/.test(b) && !isNaN(Date.parse(b)) &&
         new Date(b).toISOString().startsWith(b),where+' missing title/source or invalid date');
       check(!c || !items.has(c),where+' duplicate item number '+c);
@@ -56,20 +62,25 @@ function table(path, columns) {
     } else {
       check(p && a==='Yes' && ['Yes','No'].includes(b),where+' invalid ownership/completion or missing pieces');
       row.done = b==='Yes';
-      row.partial = /partial/i.test(c);
+      [row.boxPath,row.photoPaths,row.progress] = extra;
+      const [count,total] = row.progress.split(' of ').map(Number);
+      check(!row.progress || (row.done && /^\d+ of \d+$/.test(row.progress) &&
+        count>0 && count<=total && row.canonical.startsWith(total+'x')),where+' invalid set progress');
+      row.partial = Boolean(row.progress && count<total);
+      check(row.partial===/partial/i.test(c),where+' inconsistent partial set notes');
     }
     rows.set(row.id,row);
   }
   check(rows.size>0,path+' empty');
   return rows;
 }
-const catalogue = table('catalogue.csv',['Source','Date Added','Item Number']);
-const inventory = table('inventory.csv',['Owned','Completed','Notes']);
+const catalogue = table('catalogue.csv',['Source','Date Added','Item Number','Puzzle ID','Artwork ID','Reference Image','Display Series','Display Label']);
+const inventory = table('inventory.csv',['Owned','Completed','Notes','Puzzle ID','Box Photo','Puzzle Photos','Progress']);
 const owned = [...inventory.values()];
 const known = [...catalogue.values()];
 for (const r of owned) {
   const ref = catalogue.get(r.id);
-  check(ref ? ref.t===r.t : !r.t, 'Catalogue mismatch '+r.id+' '+r.t);
+  check(ref ? ref.t===r.t && ref.uid===r.uid : !r.t && !known.some(k=>k.uid===r.uid), 'Catalogue mismatch '+r.id+' '+r.t);
 }
 for (const r of known) check(r.p!=='150'||inventory.has(r.id),'Unowned mini '+r.id);
 
@@ -87,6 +98,8 @@ for (const r of owned) {
   check(files.has(r.box),'Missing box '+r.box);
   const stem = 'images/puzzle/'+prefix;
   r.photos = [...files].filter(f=>f.startsWith(stem) && /^Puzzle\d*\.jpg$/.test(f.slice(stem.length)));
+  check(r.boxPath===r.box && r.photoPaths.split('|').filter(Boolean).sort(natural).join('|')===
+    [...r.photos].sort(natural).join('|'),'Wrong inventory photo paths '+r.id);
   r.photos.forEach(f=>photos.add(f));
   check(r.done===Boolean(r.photos.length),'Standard photo / completion mismatch '+r.id);
 }
@@ -100,7 +113,7 @@ for (const f of files) {
 const md = read('PUZZLE_COLLECTION.md'), hints = read('HINTS_COLLECTION.md');
 const local = body => [...body.matchAll(/(?:src="|href="|\()(images\/[^"\n]*?\.jpg)(?="|\))/g)].map(m=>decodeURIComponent(m[1]));
 for (const f of local(md+hints)) check(files.has(f),'Broken local link '+f);
-const artwork = new Map();
+const artwork = new Map(), artworkIds = new Set();
 let display, group;
 for (const block of hints.split(/(?=^#{2,3} )/m)) {
   const line = block.split('\n')[0];
@@ -111,7 +124,14 @@ for (const block of hints.split(/(?=^#{2,3} )/m)) {
   const matches = known.filter(r=>r.display===display && r.t===title?.replace(/ \(150 pieces\)$/,'') &&
     (r.p==='150')===mini && (label==='Special' ? !numeric(r.n)||r.s==='15th Anniversary' : label.replace(/^No\./,'')===r.n));
   check(matches.length && block.includes('<img '),'Unmatched hint or missing artwork '+line);
+  const art = matches[0]?.art;
+  check(!artworkIds.has(art),'Different artwork shares ID '+art+' '+line);
+  artworkIds.add(art);
+  const image = block.match(/<img src="([^"]+)"/)?.[1] || '';
+  const reference = image.startsWith('images/box/') ? '' :
+    image.replace(/^http:\/\/www\.wasgij\.co\.uk\//,'https://web.archive.org/web/2017/http://www.wasgij.co.uk/');
   for (const r of matches) {
+    check(r.art===art && r.reference===reference,'Wrong artwork ID or cover '+r.uid+' '+line);
     check(!artwork.has(r.id),'Duplicate artwork entry '+line);
     artwork.set(r.id,block);
   }
@@ -122,6 +142,10 @@ for (const block of hints.split(/(?=^#{2,3} )/m)) {
 }
 for (const r of known) check(artwork.has(r.id)||/^Volume\d+$/.test(r.n),'Missing hints entry '+r.id);
 
+for (const r of known.filter(r=>!artwork.has(r.id))) {
+  check(!artworkIds.has(r.art) && !r.reference,'Collector artwork conflict '+r.uid);
+  artworkIds.add(r.art);
+}
 const seen = new Set();
 for (const block of md.split(/(?=^#{3,5} )/m)) {
   const line = block.split('\n')[0];
@@ -137,6 +161,7 @@ for (const block of md.split(/(?=^#{3,5} )/m)) {
   check(r.p===entry.p && r.t===entry.t && r.display===display && group===r.group && line.endsWith(' — '+r.t),'Wrong grouping or metadata '+line);
   const status = field('Status').replaceAll('*','');
   check(r.partial ? r.done && /^Partial/i.test(status) : r.done ? /^Completed/.test(status) : status==='Not completed','Wrong status '+line);
+  if (r.progress) check(status.includes(r.progress),'Wrong set progress '+line);
   const links = local(block);
   const expected = [r.box,...r.photos];
   const embedded = [...block.matchAll(/(?:<img [^>]*src="|!\[[^\]]*\]\()(images\/[^\n"]*?\.jpg)(?="|\))/g)]

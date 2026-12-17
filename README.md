@@ -27,7 +27,7 @@ Personal archive of owned Wasgij jigsaws and photographs of completed puzzles.
 
 Identify an edition by **series + number + piece count**, distinguishing genuine artwork variants by title and manufacturer item number where available, as with Imagine… No.01. Count each distinct owned box once. A matching finished-puzzle image marks it completed. A `2x1000` edition contains one 1000-piece standard puzzle and one 1000-piece puzzle reproducing the box image; it still counts as one owned entry. Multiple photos of the same puzzle count once. The Jubilee special has both puzzles completed, with two standard photographs archived (second completed 2026-11-22). Original No.21 Football Fever! (2x1000) is partially completed (1 of 2); puzzle 2 is complete and puzzle 1 remains unfinished; the completed second puzzle is archived as Puzzle2.jpg (the original Puzzle1.jpg was renamed). Partial sets with standard photos count once in the photo-based completed total. Completion is inferred from file presence, not independently verified from the photograph.
 
-The inventory columns are `Series`, `Number`, `Title`, `Piece Count`, `Owned`, `Completed`, `Notes`. Titles are matched by series, number and compatible piece count. Unknown titles remain blank until confirmed. `Notes` describes special editions and collector's boxes.
+The inventory records `Series`, `Number`, `Title`, `Piece Count`, `Owned`, `Completed`, `Notes`, `Puzzle ID`, `Box Photo`, `Puzzle Photos` and `Progress`. Unknown titles remain blank until confirmed.
 
 ## Image naming
 
@@ -40,6 +40,21 @@ Use two digits for numeric numbers below 10. Descriptive identifiers (e.g. `No.V
 ## Website and hints
 
 The [website](https://matt-owen-81.github.io/wasgij/) defaults to owned puzzles and can also display known unowned catalogue editions. The [illustrated collection](PUZZLE_COLLECTION.md) remains owned-only. [Hints](HINTS_COLLECTION.md) distinguishes historical 150-piece artwork; missing official hints are explicitly marked. GitHub Pages publishes main/root with Actions enabled and `.nojekyll`.
+
+### How the website reads the archive
+
+The site reads the two CSVs directly. It joins the inventory to the catalogue by **Puzzle ID** and looks up reference images by **Artwork ID**. Search for either ID to find an edition or all editions sharing its design. Markdown remains available for browsing and is checked against the CSVs.
+
+| Field | Maintenance rule |
+| --- | --- |
+| Puzzle ID | Allocate the next unused W number across both files, padded to at least four digits. Use the same ID in both files. An owned box awaiting a title keeps its ID when added to the catalogue. |
+| Artwork ID | Allocate the next unused A number for a new design. Share only when the actual artwork matches. Keep distinct variants and different mini designs separate. |
+| Reference Image | Use the matching hints entry’s main image. Repeat the same URL or encoded local path for every edition sharing the artwork. Leave blank for archive box fallback. |
+| Display Series and Display Label | Optional overrides for the series grouping and heading prefix. Preserve the archive series and number. |
+| Box Photo and Puzzle Photos | Use exact repository-relative paths with literal spaces. Separate multiple standard photos with a vertical bar without surrounding spaces. Keep numbered suffixes. Exclude restored and reference images. |
+| Progress | Optional confirmed component count such as `1 of 2`. Record partial sets here and in Notes. Photo counts alone do not establish component counts. |
+
+Keep IDs through title corrections, reordering and ownership changes. Never recycle a retired ID. Check the series, number, pieces and actual artwork before linking a new purchase to an existing edition. See the legacy exceptions below.
 
 ## Maintenance
 
@@ -60,7 +75,7 @@ After photo or metadata changes, reconcile inventory, illustrated entries, hints
 
 ## Puzzle title catalogue
 
-The separate [catalogue CSV](catalogue.csv) began with **173 distinct listings** transcribed from [Wasgij's official puzzle archive](https://wasgij.com/collections/archive) (pages 1–8, checked 25 October 2026). Its fields are `Series`, `Number`, `Title`, `Piece Count`, `Source`, `Date Added` (YYYY-MM-DD) and `Item Number`. The 173 discoveries describe the initial review. Preserve original discovery dates through consolidation and use the actual addition date for new listings. Entries can be verified from the publisher or supplied by the user.
+The separate [catalogue CSV](catalogue.csv) began with **173 distinct listings** transcribed from [Wasgij's official puzzle archive](https://wasgij.com/collections/archive) (pages 1–8, checked 25 October 2026). Its fields are `Series`, `Number`, `Title`, `Piece Count`, `Source`, `Date Added` (YYYY-MM-DD), `Item Number`, `Puzzle ID`, `Artwork ID`, `Reference Image`, `Display Series` and `Display Label`. The 173 discoveries describe the initial review. Preserve original discovery dates through consolidation and use the actual addition date for new listings. Entries can be verified from the publisher or supplied by the user.
 
 This is a **growing reference catalogue, not a guaranteed complete official history**: the official archive may omit historical editions, special releases, or listings not present in those pages. Some original editions have different piece counts from modern reissues. Do not automatically treat catalogue entries as owned or completed, and do not change archive image filenames solely to match official titles.
 
