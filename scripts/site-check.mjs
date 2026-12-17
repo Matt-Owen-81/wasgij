@@ -24,7 +24,10 @@ export async function checkSite(read, known, owned, check, files) {
   }
   const context = vm.createContext({
     URL, document:{baseURI:'https://example.invalid/',getElementById:get,querySelectorAll:options},
-    fetch:async path=>({ok:true,text:async()=>read(path)})
+    fetch:async path=>{
+      if (!['inventory.csv','catalogue.csv'].includes(path)) throw Error('Unexpected site input '+path);
+      return {ok:true,text:async()=>read(path)};
+    }
   });
   const script = html.split('<script>')[1].split('</script>')[0];
   await vm.runInContext(script,context,{timeout:5000});
@@ -37,6 +40,10 @@ export async function checkSite(read, known, owned, check, files) {
   for (const r of rows) {
     const o = owned.find(x=>x.id===r.id);
     const p = puzzles.find(x=>x.type===r.s && x.number===r.n && x.title===r.t && x.pieces===(r.canonical||'Unknown'));
+    check(p?.id===r.uid && p?.artworkId===r.art,'Website ID mismatch '+r.uid);
+    const reference = r.reference?.startsWith('images/') ? new URL(r.reference,'https://example.invalid/').href : r.reference||'';
+    check(p?.hintBox===reference,'Website cover '+r.uid);
+    check(p?.photos.join('|')===(o?[o.boxPath,o.photoPaths].filter(Boolean).join('|'):''),'Website photos '+r.uid);
     check(p && p.owned===Boolean(o) && p.done===Boolean(o?.done) && p.group===r.group &&
       p.series===r.display && (p.itemNumber||'')===r.item,'Website edition '+r.id);
   }
@@ -124,6 +131,13 @@ export async function checkSite(read, known, owned, check, files) {
     get('status').value='all';
     get('nav').click({target:{tagName:'BUTTON',dataset:{series:'All'}}});
     get('pieces').change({target:all});
+  }
+  const shared = known.find(r=>known.some(other=>other!==r && other.art===r.art));
+  if (shared) {
+    get('search').value=shared.art;
+    test('shared artwork search',known.filter(r=>r.art===shared.art).length);
+    get('search').value=shared.uid;
+    test('edition search',1);
   }
   for (const r of known.filter(r=>r.item)) {
     get('search').value=r.item;

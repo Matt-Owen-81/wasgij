@@ -12,63 +12,55 @@
 <nav id="nav" class="series-nav" aria-label="Filter by series"></nav><div id="collection" aria-live="polite">Loading collection…</div></main>
 <footer>Reference artwork: <a href="HINTS_COLLECTION.md">hints collection</a>. Collection data and photographs are maintained in the <a href="https://github.com/Matt-Owen-81/wasgij">Wasgij archive</a>.</footer>
 <script>
-const source='PUZZLE_COLLECTION.md';
 let puzzles=[],selected='All';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const seriesOrder=['Original','Back to…','Christmas','Destiny','Imagine…','Junior','Mystery','Pieces of Evidence','What if…'];
 const groupOrder=['150','240','500','1000','24x54','500/500/1000'];
-function images(block){
-  const re=/<img\b[^>]*?\bsrc=["'](images\/[^"']+)["'][^>]*>|!\[[^\]]*\]\((images\/[^\r\n]*?\.jpg)\)/gi;
-  return [...new Set([...block.matchAll(re)].map(m=>m[1]||m[2]))];
-}
-function parse(md){
-  let group='',series='',item=null,buffer=[];const out=[];
-  function flush(){
-    if(!item)return;
-    const body=buffer.join('\n');
-    const field=k=>{const m=body.match(new RegExp('^\\|\\s*'+k+'\\s*\\|\\s*(.*?)\\s*\\|','im'));return m?m[1].replace(/\*\*/g,'').trim():''};
-    item.type=field('Type');item.number=field('Number');item.title=field('Title')||item.title;item.pieces=field('Number of pieces');
-    item.owned=true;item.status=field('Status')||'Not completed';item.photos=images(body);
-    item.hintBox=body.match(/^<!-- Hint box image: (https:\/\/(?:wasgij\.com|web\.archive\.org)\/[^\s<>]+) -->$/m)?.[1]||'';
-    item.group=(item.pieces==='150'?'150':item.pieces==='500'?'500':/^(?:[23]x)?1000$/.test(item.pieces)||(item.type==='Original'&&item.number==='22'&&item.pieces==='1500')?'1000':item.pieces);
-    item.done=item.photos.some(p=>p.includes('/puzzle/')&&/ - Puzzle\d*\.jpg$/i.test(decodeURIComponent(p)));
-    if(!item.type||!item.number||!item.pieces)throw Error('Incomplete record: '+item.heading);
-    out.push(item);item=null;buffer=[];
-  }
-  for(const line of md.split(/\r?\n/)){
-    if(/^### \d+-piece puzzles$/.test(line)){flush();group=line.match(/^### (\d+)/)[1];series=''}
-    else if(/^#### /.test(line)&&group){flush();series=line.slice(5).trim()}
-    else if(/^##### /.test(line)){flush();const heading=line.slice(6).trim();item={series,heading,title:heading.split(' — ').slice(1).join(' — ')}}
-    else if(item)buffer.push(line);
-  }
-  flush();return out;
-}
 function csv(text){
   const rows=[];let row=[],v='',quoted=false;
   for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'){if(quoted&&text[i+1]==='"'){v+='"';i++;}else quoted=!quoted;}else if(!quoted&&(c===','||c==='\n')){row.push(v.replace(/\r$/,''));v='';if(c==='\n'){if(row.some(Boolean))rows.push(row);row=[];}}else v+=c;}
-  if(v||row.length){row.push(v);rows.push(row);}return rows.slice(1);
+  if(v||row.length){row.push(v);rows.push(row);}const header=rows.shift();
+  if(!header?.includes('Puzzle ID'))throw Error('Missing Puzzle ID column');
+  return rows.map(fields=>Object.fromEntries(header.map((name,i)=>[name,fields[i]])));
 }
-const canonicalPieces=(s,n,p)=>s==='Christmas'&&n==='10'&&p==='1000'?'2x1000':p;
-const key=(s,n,p,t)=>[s,n,canonicalPieces(s,n,p),s==='Imagine…'&&n==='01'?t:''].join('|').toLowerCase();
-const nameKey=(s,t)=>[s,t].join('|').toLowerCase().replace(/[^a-z0-9|]/g,'');
-function hintArtwork(md){
-  const map=new Map();let series='',title='';
-  for(const line of md.split(/\r?\n/)){
-    if(/^## /.test(line)){series=line.slice(3).trim();title='';}
-    else if(/^### /.test(line)){title=line.split(' — ').slice(1).join(' — ').replace(/ \(150 pieces\)$/,'');}
-    else if(title){const m=line.match(/<img src="(https?:\/\/(?:wasgij\.com|web\.archive\.org|www\.wasgij\.co\.uk)\/[^"]+)"/);if(m&&!map.has(nameKey(series,title)))map.set(nameKey(series,title),m[1].replace(/^http:\/\/www\.wasgij\.co\.uk\//,'https://web.archive.org/web/2017/http://www.wasgij.co.uk/'));}
-  }return map;
+function byId(text){
+  const entries=new Map();
+  for(const row of csv(text)){
+    const id=row['Puzzle ID'];
+    if(!id||entries.has(id))throw Error('Missing or duplicate Puzzle ID '+id);
+    entries.set(id,row);
+  }
+  return entries;
 }
-function addCatalogue(owned,cat,hints){
-  const known=new Set(owned.map(p=>key(p.type,p.number,p.pieces,p.title))), art=hintArtwork(hints), out=[...owned];
-  for(const [type,number,title,pieces,source,date,itemNumber] of csv(cat)){
-    if(!type||!title)continue;
-    const id=key(type,number,pieces||'',title)+(pieces?'':'|'+title);
-    if(known.has(id)){const existing=out.find(p=>key(p.type,p.number,p.pieces,p.title)===id);if(existing){existing.itemNumber=itemNumber;existing.pieces=canonicalPieces(type,number,existing.pieces);}continue;}known.add(id);
-    const series=type==='15th Anniversary'?'Destiny':type;
-    const group=pieces==='1500'&&type==='Original'&&number==='22'||/^(?:[23]x)?1000$/.test(pieces)?'1000':pieces||'Unknown';
-    out.push({type,series,number,title,itemNumber,pieces:pieces||'Unknown',group,heading:(/^\d+$/.test(number)?'No.'+number:number)+' — '+title,status:'Not owned',owned:false,done:false,photos:[],hintBox:art.get(nameKey(series,title))||''});
-  }return out;
+function collectionData(catalogue,inventory){
+  const editions=byId(catalogue), owned=byId(inventory), artwork=new Map();
+  for(const row of editions.values()){
+    const id=row['Artwork ID'], source=row['Reference Image'];
+    if(!source)continue;
+    if(!id||!(/^(https:\/\/|images\/)/.test(source)))throw Error('Invalid reference for '+id);
+    if(artwork.has(id)&&artwork.get(id)!==source)throw Error('Conflicting artwork '+id);
+    artwork.set(id,source);
+  }
+  // A photographed box can be awaiting a confirmed catalogue title.
+  for(const [id,row] of owned)if(!editions.has(id))editions.set(id,row);
+  return [...editions].map(([id,row])=>{
+    const entry=owned.get(id), type=row.Series, number=row.Number;
+    const series=row['Display Series']||type, title=row.Title||'Title pending';
+    const pieces=row['Piece Count']||'Unknown';
+    const group=/^(?:[23]x)?1000$/.test(pieces)||pieces==='1500'?'1000':pieces;
+    const label=row['Display Label']||(/^\d+$/.test(number)?'No.'+number:number);
+    const done=entry?.Completed==='Yes', progress=entry?.Progress;
+    let status=!entry?'Not owned':done?'Completed':'Not completed';
+    if(progress){
+      const [count,total]=progress.split(' of ').map(Number);
+      status=count<total?'Partial - '+progress+' complete':'Completed ('+progress+' puzzles)';
+    }
+    const photos=entry?[entry['Box Photo'],...entry['Puzzle Photos'].split('|').filter(Boolean)]:[];
+    const artworkId=row['Artwork ID'], reference=artwork.get(artworkId)||'';
+    return {id,artworkId,type,series,number,title,pieces,group,status,done,photos,owned:!!entry,
+      heading:label+' — '+title,itemNumber:row['Item Number']||'',
+      hintBox:reference.startsWith('images/')?imgUrl(reference):reference};
+  });
 }
 function imgUrl(path){return new URL(path,document.baseURI).href}
 function ordered(values,order){return [...new Set(values)].sort((a,b)=>(order.includes(a)?order.indexOf(a):order.length)-(order.includes(b)?order.indexOf(b):order.length)||a.localeCompare(b))}
@@ -80,21 +72,19 @@ function puzzleOrder(a,b){
 }
 function card(p){
   const box=p.photos.find(x=>x.includes('/box/')),fallback=box?imgUrl(box):'';
-  const jubileeReference=p.type==='15th Anniversary'&&p.number==='00'&&p.pieces==='2x1000'?'images/puzzle/Wasgij%20-%2015th%20Anniversary%20-%20No.00%20(2x1000)%20-%20Reference.jpg':'';
-  const imagineReference=p.type==='Imagine…'&&p.number==='02'&&p.pieces==='1000'?'images/hints/Wasgij%20-%20Imagine%E2%80%A6%20-%20No.02%20(1000)%20-%20Hint3.jpg':'';
-  const cover=imagineReference?imgUrl(imagineReference):jubileeReference?imgUrl(jubileeReference):p.hintBox||fallback;
+  const cover=p.hintBox||fallback;
   const completed=p.photos.filter(x=>x.includes('/puzzle/'));
   const partial=/partial/i.test(p.status);
   return '<article class="card"><a class="cover" '+(cover?'href="'+esc(cover)+'" target="_blank" rel="noopener"':'')+'>'+
     (cover?'<img loading="lazy" data-fallback="'+esc(fallback)+'" src="'+esc(cover)+'" alt="'+esc(p.title)+' box artwork">':'<span>Box image unavailable</span>')+
     '</a><div class="body"><span class="badge '+(p.done&&!partial?'done':'')+'">'+esc(p.status)+'</span><h4>'+esc(p.heading)+'</h4><div class="meta">'+esc(p.pieces)+(p.pieces==='Unknown'?' piece count':' pieces')+' · '+esc(p.series)+(p.itemNumber?' · Item '+esc(p.itemNumber):'')+'</div>'+
-    (imagineReference||p.hintBox?'<div class="meta artwork-source">Reference artwork</div>':'')+
+    (p.hintBox&&!p.hintBox.includes('/images/puzzle/')?'<div class="meta artwork-source">Reference artwork</div>':'')+
     '<div class="photos">'+completed.map((path,i)=>'<a href="'+esc(imgUrl(path))+'" target="_blank" rel="noopener">View completed photo'+(completed.length>1?' '+(i+1):'')+' ↗</a>').join('')+'</div></div></article>';
 }
 function render(){
   const query=document.getElementById('search').value.toLowerCase(),status=document.getElementById('status').value,sizes=new Set([...document.querySelectorAll('#piece-options input[data-group]:checked')].map(input=>input.value));
   const ownership=document.getElementById('ownership').value;
-  const visible=puzzles.filter(p=>(ownership==='all'||(ownership==='owned'&&p.owned)||(ownership==='unowned'&&!p.owned))&&(selected==='All'||p.series===selected)&&sizes.has(p.group)&&[p.title,p.number,p.series,p.type,p.pieces,p.heading,p.itemNumber].join(' ').toLowerCase().includes(query)&&(status==='all'||(status==='completed'&&p.done)||(status==='remaining'&&p.owned&&!p.done)||(status==='partial'&&/partial/i.test(p.status))));
+  const visible=puzzles.filter(p=>(ownership==='all'||(ownership==='owned'&&p.owned)||(ownership==='unowned'&&!p.owned))&&(selected==='All'||p.series===selected)&&sizes.has(p.group)&&[p.title,p.number,p.series,p.type,p.pieces,p.heading,p.itemNumber,p.id,p.artworkId].join(' ').toLowerCase().includes(query)&&(status==='all'||(status==='completed'&&p.done)||(status==='remaining'&&p.owned&&!p.done)||(status==='partial'&&/partial/i.test(p.status))));
   const container=document.getElementById('collection');
   container.innerHTML=visible.length?ordered(visible.map(p=>p.group),groupOrder).map(group=>{
     const items=visible.filter(p=>p.group===group);
@@ -121,11 +111,13 @@ function render(){
 }
 async function init(){
   try{
-    const res=await fetch(source,{cache:'no-store'});if(!res.ok)throw Error('Unable to load collection ('+res.status+')');
-    puzzles=parse(await res.text());if(!puzzles.length)throw Error('No puzzle records found');
-    const ownedCount=puzzles.length,done=puzzles.filter(p=>p.done).length;
-    const [cat,hints]=await Promise.all(['catalogue.csv','HINTS_COLLECTION.md'].map(async path=>{const r=await fetch(path,{cache:'no-store'});if(!r.ok)throw Error('Unable to load '+path);return r.text();}));
-    puzzles=addCatalogue(puzzles,cat,hints);
+    const [catalogue,inventory]=await Promise.all(['catalogue.csv','inventory.csv'].map(async path=>{
+      const response=await fetch(path,{cache:'no-store'});
+      if(!response.ok)throw Error('Unable to load '+path);
+      return response.text();
+    }));
+    puzzles=collectionData(catalogue,inventory);
+    const ownedCount=puzzles.filter(p=>p.owned).length,done=puzzles.filter(p=>p.done).length;
     document.getElementById('stats').innerHTML=[['Owned',ownedCount],['Completed',done],['Remaining',ownedCount-done]].map(([label,n])=>'<div class="stat"><strong>'+n+'</strong><span>'+label+'</span></div>').join('');
     document.getElementById('piece-options').innerHTML='<label><input type="checkbox" id="all-pieces" checked> All piece counts</label>'+ordered(puzzles.map(p=>p.group),groupOrder).map(g=>'<label><input type="checkbox" data-group value="'+esc(g)+'" checked> '+(g==='1000'?'1000 (incl. 1500)':g==='24x54'?'24 × 54 (Advent calendars)':g==='500/500/1000'?'500/500/1000 (mixed set)':g==='Unknown'?'Unknown piece count':esc(g))+'</label>').join('');
     const series=['All',...ordered(puzzles.map(p=>p.series),seriesOrder)];
