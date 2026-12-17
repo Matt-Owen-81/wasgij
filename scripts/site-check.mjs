@@ -7,6 +7,7 @@ export async function checkSite(read, known, owned, check, files) {
   const get = id => {
     if (!elements.has(id)) elements.set(id,{
       value:'', innerHTML:'', querySelectorAll:()=>[],
+      setAttribute(name,value){this[name]=value;},
       addEventListener(event,fn) { this[event] = fn; }
     });
     return elements.get(id);
@@ -22,7 +23,11 @@ export async function checkSite(read, known, owned, check, files) {
       .map(m=>({value:m[1],checked:Boolean(m[2])}));
     return selector.endsWith(':checked') ? boxes.filter(b=>b.checked) : boxes;
   }
+  let saved=null, copied='';
   const context = vm.createContext({
+    localStorage:{getItem:()=>saved,setItem:(_,s)=>{saved=s;},removeItem:()=>{saved=null;}},
+    navigator:{clipboard:{writeText:async url=>{copied=url;}}},
+    history:{replaceState:(_,title,url)=>{context.document.baseURI=url;}},
     URL, document:{baseURI:'https://example.invalid/',getElementById:get,querySelectorAll:options},
     fetch:async path=>{
       if (!['inventory.csv','catalogue.csv'].includes(path)) throw Error('Unexpected site input '+path);
@@ -175,4 +180,59 @@ export async function checkSite(read, known, owned, check, files) {
     get('search').value=r.item;
     test('item '+r.item,1);
   }
+  const {startView,componentCount} = vm.runInContext('({startView,componentCount})',context);
+  get('reset').click();
+  check(get('progress-title').textContent.includes((100*done/owned.length).toFixed(1)+'%'),'Dashboard completion');
+  const individual = owned.reduce((sum,r)=>sum+(r.canonical.includes('/')?r.canonical.split('/').length:
+    r.canonical.includes('x')?parseInt(r.canonical,10):1),0);
+  check(get('overview').innerHTML.includes('<strong>'+individual+'</strong>Individual puzzles'),'Dashboard component count');
+  check(componentCount('500/500/1000')===3 && componentCount('24x54')===24,'Mixed and advent counts');
+  const have = new Set(owned.map(r=>r.uid));
+  const art = new Set(known.filter(r=>have.has(r.uid)).map(r=>r.art));
+  const missing = known.filter(r=>!have.has(r.uid));
+  const repeat = missing.filter(r=>art.has(r.art));
+  get('shop').click();
+  test('shopping',missing.length);
+  check(collection.className==='compact' && !get('shopping-panel').hidden,'Shopping layout');
+  check((collection.innerHTML.match(/Artwork already owned/g)||[]).length===repeat.length,'Shared designs marked');
+  get('design').value='shared';
+  get('design').change();
+  test('already owned artwork',repeat.length);
+  get('design').value='new';
+  get('design').change();
+  test('new artwork',missing.length-repeat.length);
+  check(!collection.innerHTML.includes('Artwork already owned'),'Exclude shared artwork');
+  get('browse').click();
+  test('leave shopping',owned.length);
+  check(collection.className==='' && get('shopping-panel').hidden,'Restored collection');
+  get('ownership').value='all';
+  get('ownership').change();
+  get('list').click();
+  get('search').value='Retro Original 1';
+  test('Retro series alias',rows.filter(r=>r.s==='Original' && r.n==='01').length);
+  get('search').value='';
+  get('search').input();
+  get('remember').checked=true;
+  get('remember').change();
+  check(saved!==null,'Save filters');
+  get('ownership').value='owned';
+  startView();
+  check(cards()===rows.length && collection.className==='compact','Restore saved filters');
+  get('remember').checked=false;
+  get('remember').change();
+  check(saved===null,'Forget filters');
+  get('shop').click();
+  get('design').value='shared';
+  get('design').change();
+  await get('copy').click();
+  get('reset').click();
+  context.document.baseURI=copied;
+  startView();
+  check(cards()===repeat.length && get('design').value==='shared','Shared shopping URL');
+  context.document.baseURI='https://example.invalid/?puzzle='+rows[0].uid;
+  startView();
+  check(cards()===1 && collection.innerHTML.includes('?puzzle='+rows[0].uid+'"'),'Direct puzzle link');
+  get('reset').click();
+  test('reset filters',owned.length);
+  check(get('all-pieces').checked && get('ownership').value==='owned','Reset defaults');
 }
