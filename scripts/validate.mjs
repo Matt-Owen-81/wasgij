@@ -139,6 +139,9 @@ for (const block of md.split(/(?=^#{3,5} )/m)) {
   check(r.partial ? r.done && /^Partial/i.test(status) : r.done ? /^Completed/.test(status) : status==='Not completed','Wrong status '+line);
   const links = local(block);
   const expected = [r.box,...r.photos];
+  const embedded = [...block.matchAll(/(?:<img [^>]*src="|!\[[^\]]*\]\()(images\/[^\n"]*?\.jpg)(?="|\))/g)]
+    .map(m=>decodeURIComponent(m[1]));
+  check(expected.every(f=>embedded.includes(f)),'Missing embedded image '+line);
   check(block.includes('width="50%"') && links.length===expected.length*2 &&
     expected.every(f=>links.filter(l=>l===f).length===2),'Check embedded and clickable photographs '+line);
   const url = block.match(/<!-- Hint box image: (\S+) -->/)?.[1];

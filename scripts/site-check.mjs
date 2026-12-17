@@ -44,6 +44,37 @@ export async function checkSite(read, known, owned, check, files) {
     get('search').input();
     check(cards()===expected,'Website '+label+' expected '+expected+' cards, got '+cards());
   }
+  // Compare displayed order with the full list after narrowing several filters.
+  const headings = () => [...collection.innerHTML.matchAll(/<h4>(.*?)<\/h4>/g)].map(m=>m[1]);
+  const defaults = headings();
+  get('ownership').value='all';
+  test('all editions',rows.length);
+  const full = headings();
+  const subset = list => {
+    let offset = 0;
+    return list.every(h=>{
+      const index = full.indexOf(h,offset);
+      offset = index+1;
+      return index>=0;
+    });
+  };
+  check(subset(defaults),'Owned view changes the order of editions');
+  for (const section of collection.innerHTML.split('<section class="series">').slice(1)) {
+    let special = false, previous = -1, year = Infinity;
+    for (const [,heading] of section.matchAll(/<h4>(.*?)<\/h4>/g)) {
+      const number = heading.match(/^No\.(\d+) —/);
+      const advent = heading.match(/^Advent Calendar (\d{4})/);
+      if (number) {
+        check(!special && Number(number[1])>=previous,'Website numeric order '+heading);
+        previous = Number(number[1]);
+      } else special=true;
+      if (advent) {
+        check(Number(advent[1])<year,'Advent calendar order '+heading);
+        year=Number(advent[1]);
+      }
+    }
+  }
+  get('ownership').value='owned';
   const done = owned.filter(o=>o.done).length;
   for (const [status,n] of [['completed',done],['remaining',owned.length-done],['partial',owned.filter(o=>o.partial).length]]) {
     get('status').value=status;
@@ -75,6 +106,25 @@ export async function checkSite(read, known, owned, check, files) {
     test(s,rows.filter(r=>r.display===s).length);
   }
   get('nav').click({target:{tagName:'BUTTON',dataset:{series:'All'}}});
+  // Use real catalogue data to check that series, size, ownership, status
+  // and search remain active simultaneously.
+  const sample = owned.find(r=>r.done && r.t);
+  if (sample) {
+    get('nav').click({target:{tagName:'BUTTON',dataset:{series:sample.display}}});
+    get('ownership').value='owned';
+    get('status').value='completed';
+    for (const box of boxes) box.checked=box.value===sample.group;
+    get('search').value=sample.t;
+    test('combined filters',owned.filter(r=>r.done && r.display===sample.display &&
+      r.group===sample.group && r.t.toLowerCase().includes(sample.t.toLowerCase())).length);
+    check(subset(headings()),'Combined filters change website order');
+    get('ownership').value='unowned';
+    test('unowned and completed',0);
+    get('ownership').value='all';
+    get('status').value='all';
+    get('nav').click({target:{tagName:'BUTTON',dataset:{series:'All'}}});
+    get('pieces').change({target:all});
+  }
   for (const r of known.filter(r=>r.item)) {
     get('search').value=r.item;
     test('item '+r.item,1);
