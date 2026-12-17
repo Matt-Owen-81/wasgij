@@ -2,23 +2,32 @@
 
 Personal archive of owned Wasgij jigsaws and photographs of completed puzzles.
 
+## Collection at a glance
+
+**112 owned** out of **177 known editions**, with **65 not owned**. Of the owned boxes, **60 count towards completion (53.6%)** and **52 have no standard completion photo**. Partial sets count once. The catalogue grows as editions are verified.
+
+[Browse the website](https://matt-owen-81.github.io/wasgij/) · [Illustrated collection](PUZZLE_COLLECTION.md) · [Hints and artwork](HINTS_COLLECTION.md)
+
 ## Folder layout
 
 | Path | Purpose |
 | --- | --- |
 | [images/box](images/box) | Box photographs; determines which puzzles are **owned** |
 | [images/puzzle](images/puzzle) | Finished-puzzle photographs; determines which puzzles are **completed** |
+| [images/hints](images/hints) | Locally archived hint artwork |
+| [PUZZLE_COLLECTION.md](PUZZLE_COLLECTION.md) | Owned boxes and standard completion photographs |
+| [HINTS_COLLECTION.md](HINTS_COLLECTION.md) | Reference artwork, hints and historical verification notes |
+| [index.html](index.html) | Website source |
+| [.nojekyll](.nojekyll) | Publish static files without Jekyll processing |
 | [inventory.csv](inventory.csv) | Inventory of owned puzzles and completion status |
 | [catalogue.csv](catalogue.csv) | Growing puzzle title catalogue (publisher-verified and user-supplied) |
 | [PROJECT_INSTRUCTIONS.md](PROJECT_INSTRUCTIONS.md) | ChatGPT project workflow and photo-enhancement requirements |
 
 ## Inventory
 
-Current inventory (based on the image filenames): **112 owned**, **60 completed**, **52 not yet completed** (including partial sets in completed, following the existing photo-based counting convention).
+Identify an edition by **series + number + piece count**, distinguishing genuine artwork variants by title and manufacturer item number where available, as with Imagine… No.01. Count each distinct owned box once. A matching finished-puzzle image marks it completed. A `2x1000` edition contains one 1000-piece standard puzzle and one 1000-piece puzzle reproducing the box image; it still counts as one owned entry. Multiple photos of the same puzzle count once. The Jubilee special has both puzzles completed, with two standard photographs archived (second completed 2026-11-22). Original No.21 Football Fever! (2x1000) is partially completed (1 of 2); puzzle 2 is complete and puzzle 1 remains unfinished; the completed second puzzle is archived as Puzzle2.jpg (the original Puzzle1.jpg was renamed). Partial sets with standard photos count once in the photo-based completed total. Completion is inferred from file presence, not independently verified from the photograph.
 
-Every distinct combination of **series + number + piece count** with a box image is one owned puzzle. A matching finished-puzzle image marks it completed. A `2x1000` edition contains one 1000-piece standard puzzle and one 1000-piece puzzle reproducing the box image; it still counts as one owned entry. Multiple photos of the same puzzle count once. The Jubilee special has both puzzles completed, with two standard photographs archived (second completed 2026-11-22). Original No.21 Football Fever! (2x1000) is partially completed (1 of 2); puzzle 2 is complete and puzzle 1 remains unfinished; the completed second puzzle is archived as Puzzle2.jpg (the original Puzzle1.jpg was renamed). Partial sets with standard photos count once in the photo-based completed total. Completion is inferred from file presence, not independently verified from the photograph.
-
-The CSV columns are: `Series`, `Number`, `Title`, `Piece Count`, `Owned`, `Completed`, `Notes`. Titles are matched by series, number and compatible piece count. Unknown titles remain blank until confirmed. `Notes` describes special editions and collector's boxes.
+The inventory columns are `Series`, `Number`, `Title`, `Piece Count`, `Owned`, `Completed`, `Notes`. Titles are matched by series, number and compatible piece count. Unknown titles remain blank until confirmed. `Notes` describes special editions and collector's boxes.
 
 ## Image naming
 
@@ -30,26 +39,41 @@ Use two digits for numeric numbers below 10. Descriptive identifiers (e.g. `No.V
 
 ## Website and hints
 
-The [website](index.html) defaults to owned puzzles and can also display known unowned catalogue editions. The [illustrated collection](PUZZLE_COLLECTION.md) remains owned-only. [Hints](HINTS_COLLECTION.md) distinguishes historical 150-piece artwork; missing official hints are explicitly marked. GitHub Pages publishes main/root with Actions enabled and `.nojekyll`.
+The [website](https://matt-owen-81.github.io/wasgij/) defaults to owned puzzles and can also display known unowned catalogue editions. The [illustrated collection](PUZZLE_COLLECTION.md) remains owned-only. [Hints](HINTS_COLLECTION.md) distinguishes historical 150-piece artwork; missing official hints are explicitly marked. GitHub Pages publishes main/root with Actions enabled and `.nojekyll`.
 
 ## Maintenance
 
-When adding, removing or renaming a box or completed-puzzle photo, update `inventory.csv` using the same series, number and piece-count matching rules. See [project instructions](PROJECT_INSTRUCTIONS.md) for enhancement and archiving standards.
+Keep both CSVs in UTF-8 with quoted fields. Use the [hints](HINTS_COLLECTION.md) series order. Within each series, sort numeric identifiers first, then descriptive identifiers in natural order. Sort Advent calendars newest first and place the Jubilee special under Destiny. Break ties by canonical piece count, title and item number. Preserve archive identifiers and leading zeros.
+
+### Legacy filenames
+
+Keep these existing names when matching box and puzzle photographs. These exceptions apply only to the listed archive editions.
+
+| Edition | Filename pieces | Inventory pieces | Catalogue and website pieces |
+| --- | --- | --- | --- |
+| Original Nos.21 and 27 | 1000 | 2x1000 | 2x1000 |
+| Christmas Nos.12–17 | 1000 | 2x1000 | 2x1000 |
+| Destiny No.01 | 1000 | 2x1000 | 2x1000 |
+| Christmas No.10 | 1000 | 1000 | 2x1000 |
+
+After photo or metadata changes, reconcile inventory, illustrated entries, hints where relevant and README totals. Preserve original photographs. See [project instructions](PROJECT_INSTRUCTIONS.md) for the full process.
 
 ## Puzzle title catalogue
 
-The separate [catalogue CSV](catalogue.csv) began with **173 distinct listings** transcribed from [Wasgij's official puzzle archive](https://wasgij.com/collections/archive) (pages 1–8, checked 25 October 2026). It includes series, puzzle number, title, listed piece count, source, and `Date Added` (YYYY-MM-DD). The original 173 entries were discovered on 25 October 2026 and carry `2026-10-25`; new entries receive their actual date added. Entries can be verified from the publisher or supplied by the user.
+The separate [catalogue CSV](catalogue.csv) began with **173 distinct listings** transcribed from [Wasgij's official puzzle archive](https://wasgij.com/collections/archive) (pages 1–8, checked 25 October 2026). Its fields are `Series`, `Number`, `Title`, `Piece Count`, `Source`, `Date Added` (YYYY-MM-DD) and `Item Number`. The 173 discoveries describe the initial review. Preserve original discovery dates through consolidation and use the actual addition date for new listings. Entries can be verified from the publisher or supplied by the user.
 
 This is a **growing reference catalogue, not a guaranteed complete official history**: the official archive may omit historical editions, special releases, or listings not present in those pages. Some original editions have different piece counts from modern reissues. Do not automatically treat catalogue entries as owned or completed, and do not change archive image filenames solely to match official titles.
 
-## Proposed archive workflows
+## Archive workflows
+
+Start a feature branch from main. Open a draft pull request against main and verify uploaded evidence before manual merge.
 
 ### 1. New box photograph — add an owned puzzle
 
 ```mermaid
 flowchart TD
     A[New box photograph received] --> B[Enhance photo and confirm series, number and piece count]
-    B --> C[Check images/box for an existing matching puzzle]
+    B --> C[Check archive identity and artwork variant]
     C --> D{Already owned?}
     D -->|Yes| E[Flag duplicate; do not add a second inventory row]
     D -->|No| F[Look up series, number and edition in catalogue.csv]
@@ -66,19 +90,19 @@ flowchart TD
     S --> K
     T --> K
     I --> K
-    K --> L[Regenerate inventory.csv: Owned Yes; Completed based on existing puzzle photos]
-    L --> M[Update README totals; open pull request]
-    M --> N[User reviews and manually merges]
+    K --> L[Update inventory from box and standard photos]
+    L --> M[Update illustrated collection, hints and README totals] --> V[Verify links and counts in draft PR]
+    V --> N[User reviews and manually merges]
 ```
 
-**Rules:** Box-image presence alone establishes ownership, even without a known title. Search the local catalogue first. If the title is missing, review the full available [Wasgij catalogue](https://wasgij.com/collections/archive), including paginated and current listings, and add **all** missing verified listings (not only the uploaded puzzle) to `catalogue.csv` with source and current `Date Added`, then retry matching. Ask the user if the title remains unknown; add user-confirmed titles with source and date; leave the title blank pending confirmation otherwise. Do not guess titles or equate different editions solely by puzzle number. Preserve the source photograph. Do not modify `main` directly.
+**Rules:** Box-image presence alone establishes ownership, even without a known title. Search the local catalogue first. If the title is missing, review the full available [Wasgij catalogue](https://wasgij.com/collections/archive), including paginated and current listings, and add **all** missing verified in-scope listings, excluding unowned 150-piece editions, to `catalogue.csv` with source and current `Date Added`, then retry matching. Ask the user if the title remains unknown; add user-confirmed titles with source and date; leave the title blank pending confirmation otherwise. Do not guess titles or equate different editions solely by puzzle number. Preserve the source photograph. Do not modify `main` directly.
 
 ### 2. New completed-puzzle photograph — mark completion
 
 ```mermaid
 flowchart TD
     A[New completed-puzzle photograph received] --> B[Enhance photo; check for missing pieces]
-    B --> C[Match series + number + piece count]
+    B --> C[Match edition and variant using legacy mappings]
     C --> D{Matching box photo exists?}
     D -->|No| E[Flag unmatched puzzle photo; request box image or confirmation]
     D -->|Yes| F[Check for existing puzzle photos and avoid unintended overwrite]
@@ -86,10 +110,10 @@ flowchart TD
     G --> H{Missing pieces?}
     H -->|Yes| I[Also add separately labelled restored JPEG]
     H -->|No| J[Keep standard JPEG only]
-    I --> K[Regenerate inventory.csv: Completed Yes]
+    I --> K[Update inventory and record partial progress]
     J --> K
-    K --> L[Update README totals; open pull request]
-    L --> M[User reviews and manually merges]
+    K --> L[Update illustrated collection and README totals] --> V[Check links, counts and hints in draft PR]
+    V --> M[User reviews and manually merges]
 ```
 
 **Rules:** Only a standard matching completed-puzzle photograph marks an owned puzzle as completed; a restored-only file does not. Multiple photographs count as one completion. If no box image exists, report the unmatched photo rather than adding an owned row. All updates require a feature branch, pull request and manual merge.

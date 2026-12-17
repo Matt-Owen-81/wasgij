@@ -1,6 +1,6 @@
 # Wasgij Puzzle Collection
 
-An illustrated index of my owned Wasgij puzzles. [Inventory CSV](inventory.csv) is the source of truth for ownership and completion; [hints collection](HINTS_COLLECTION.md) provides matching artwork names, series grouping and reference box-image links. The photographs below remain my archived images.
+Box photographs establish ownership. A matching standard puzzle photograph counts the edition once towards completion, including partial sets. The [inventory](inventory.csv) records this evidence. See the [hints collection](HINTS_COLLECTION.md) for reference artwork and clues. The images below are archive photographs.
 
 ## 1. Overview
 
