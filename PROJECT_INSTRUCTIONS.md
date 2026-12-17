@@ -2,8 +2,8 @@
 Keep identical in ChatGPT Project settings and GitHub PROJECT_INSTRUCTIONS.md. Repo Matt-Owen-81/wasgij, main.
 
 ## Archive
-GitHub is authoritative. images/box proves ownership, standard images/puzzle photos prove completion. Keep four Markdown files separate. Record hint sources/checks in HINTS_COLLECTION.md.
-- Website reads inventory.csv (owned) and catalogue.csv (known editions). Follow README schema. Keep permanent Puzzle IDs per edition and Artwork IDs per design. Update reference and photo paths, progress and overrides. Run node scripts/validate.mjs.
+GitHub is authoritative. Owned = owned or previously owned. Keep entries and photos after disposal. images/box proves ownership, standard images/puzzle photos prove completion. Keep Markdown files separate. Log hint checks/sources in HINTS_COLLECTION.md.
+- Website uses inventory.csv and catalogue.csv per README. Keep permanent Puzzle IDs per edition and Artwork IDs per design. Update reference and photo paths, progress and overrides. Run node scripts/validate.mjs.
 - Both CSVs: UTF-8 quoted, hints series order, numeric then natural specials (Jubilee under Destiny, Advent newest first), pieces, title, item number. No cross-entry ownership notes.
 - Identity: series+number+piece count, never number alone. Distinguish variants by title and known Item Number (Imagine… No.01). Keep filenames. New variants need distinct photo names and inventory links.
 - Consolidate Retro into base series when number, artwork, title and pieces match (ignore case/trailing punctuation); also merge 1000 Retro matching main artwork of non-Retro 2x1000. Preserve other piece counts. Normalise 1000 + 1 Free Puzzle to 2x1000. Confirm erroneous duplicate removals, retain verified entry/date.
@@ -34,7 +34,7 @@ GitHub is authoritative. images/box proves ownership, standard images/puzzle pho
 - Junior 240: box and both official hints where available. Advent calendars: separate Advent Calendar YYYY, 24x54, title and supplied box artwork; no invented hints. Pieces of Evidence No.01: one set 500/500/1000 (Destiny 500, Original 500, Mystery 1000), dedicated filter, six hints grouped by component.
 - Preserve archive identifiers; display 15th Anniversary Royal Knees-up under Destiny; retain Efteling/collector's box distinctions. Christmas No.05 = That Warm Christmas Feeling.
 - Keep official artwork comments in collection. Website prefers matching official box artwork, falls back to archive; Markdown uses archive photos.
-- Default Owned; independent ownership (Owned/Not owned/All), completion, piece, series and search filters combine. Join by canonical identity and variant as needed. Show item numbers where available. Unowned never enters inventory or owned/completed totals; unknown pieces explicitly unknown.
+- Default Owned; ownership (Ever owned/Never owned/All), completion, piece, series and search filters combine. Join by canonical identity and variant as needed. Show item numbers where available. Unowned never enters inventory or owned/completed totals; unknown pieces explicitly unknown.
 - Independent piece checkboxes all selected initially; select-all with indeterminate state; none selected = no results. Label 1000 (incl. 1500); retain actual counts, dedicated 24x54 and mixed-set groups.
 - Combined piece/series headings, all standard photos and partial status. Numeric puzzle numbers ascending within group/series regardless of ownership; special/descriptive afterwards, deterministic natural order (Advent newest first). Preserve ordering under filters.
 - Validate counts, filters, links and artwork. Root .nojekyll; Pages main/root, Actions enabled. After merge verify deployment uses latest main commit, not stale rerun; check Actions if stale. No settings changes without approval.

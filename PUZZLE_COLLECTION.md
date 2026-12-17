@@ -1,19 +1,19 @@
 # Wasgij Puzzle Collection
 
-Box photographs establish ownership. A matching standard puzzle photograph counts the edition once towards completion, including partial sets. The [inventory](inventory.csv) records this evidence. See the [hints collection](HINTS_COLLECTION.md) for reference artwork and clues. The images below are archive photographs.
+**Owned means owned or previously owned.** Box photographs remain in the archive after completed puzzles are passed on. A matching standard puzzle photograph counts the edition once towards completion, including partial sets. The [inventory](inventory.csv) records this evidence. See the [hints collection](HINTS_COLLECTION.md) for reference artwork and clues. The images below are archive photographs.
 
 ## 1. Overview
 
 <!-- BEGIN GENERATED overview -->
 
-| Piece-count group | Owned | Completed | Remaining |
+| Piece-count group | Ever owned | Completed | Remaining |
 | --- | ---: | ---: | ---: |
 | 150 pieces | 5 | 5 | 0 |
 | 500 pieces | 1 | 1 | 0 |
 | 1000 pieces | 106 | 54 | 52 |
 | **Total** | 112 | 60 | 52 |
 
-| Type (display series) | Owned | Completed | Remaining |
+| Type (display series) | Ever owned | Completed | Remaining |
 | --- | ---: | ---: | ---: |
 | Original | 45 | 28 | 17 |
 | Back to… | 2 | 2 | 0 |

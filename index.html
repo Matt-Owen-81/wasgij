@@ -51,7 +51,7 @@
   .actions label{margin-left:0}
   .actions button,.results button{padding:.55rem .65rem}
   .toolbar input{flex-basis:100%}
-  .toolbar select{min-width:0;width:100%;font-size:.9rem;padding:.7rem .35rem}
+  .toolbar select{min-width:0;width:100%;flex-basis:100%;font-size:.9rem;padding:.7rem .35rem}
   .compact .cover{width:26%}.compact .body{padding:.6rem}
   .compact .meta,.compact .card .match{font-size:.8rem}
   .compact .body h4{font-size:.95rem}
@@ -60,8 +60,8 @@
   .results #result-count{width:100%}
 }
 </style></head><body>
-<header><h1>🧩 Wasgij Puzzle Collection</h1><p class="subtitle">A visual catalogue of my Wasgij puzzles, including box artwork and completed puzzles. Organised by piece count and series. Reference box artwork comes from the hints collection where available; completed photographs are from my GitHub archive.</p></header>
-<main class="wrap"><div id="stats" class="stats"><div class="stat"><strong>—</strong><span>Owned</span></div><div class="stat"><strong>—</strong><span>Completed</span></div><div class="stat"><strong>—</strong><span>Remaining</span></div></div>
+<header><h1>🧩 Wasgij Puzzle Collection</h1><p class="subtitle">Owned includes every puzzle I own or have previously owned. I pass completed puzzles on and keep their photographs here.</p></header>
+<main class="wrap"><div id="stats" class="stats"><div class="stat"><strong>—</strong><span>Ever owned</span></div><div class="stat"><strong>—</strong><span>Completed</span></div><div class="stat"><strong>—</strong><span>Remaining</span></div></div>
 <details class="dashboard"><summary id="progress-title">Collection progress</summary><div id="overview"></div></details>
 <div class="actions">
   <button id="browse" aria-pressed="true">Collection</button>
@@ -71,9 +71,9 @@
 </div>
 <div id="shopping-panel" hidden>
   <p id="shopping-summary"></p>
-  <select id="design" aria-label="Shopping artwork"><option value="all">All unowned editions</option><option value="new">Artwork missing from collection</option><option value="shared">Artwork already owned</option></select>
+  <select id="design" aria-label="Shopping artwork"><option value="all">All editions never owned</option><option value="new">Artwork never owned</option><option value="shared">Artwork owned now or previously</option></select>
 </div>
-<div class="toolbar"><input id="search" type="search" placeholder="Title, series, number, item or ID…" aria-label="Search puzzles"><select id="ownership" aria-label="Ownership filter"><option value="owned">Owned</option><option value="unowned">Not owned</option><option value="all">All ownership</option></select><select id="status" aria-label="Completion filter"><option value="all">All puzzles</option><option value="completed">Completed</option><option value="remaining">Not completed</option><option value="partial">Partially completed</option></select></div><fieldset id="pieces" class="piece-filter"><legend>Piece counts</legend><div id="piece-options"></div></fieldset>
+<div class="toolbar"><input id="search" type="search" placeholder="Title, series, number, item or ID…" aria-label="Search puzzles"><select id="ownership" aria-label="Ownership filter"><option value="owned">Owned or previously owned</option><option value="unowned">Never owned</option><option value="all">All ownership</option></select><select id="status" aria-label="Completion filter"><option value="all">All puzzles</option><option value="completed">Completed</option><option value="remaining">Not completed</option><option value="partial">Partially completed</option></select></div><fieldset id="pieces" class="piece-filter"><legend>Piece counts</legend><div id="piece-options"></div></fieldset>
 <nav id="nav" class="series-nav" aria-label="Filter by series"></nav><div class="results">
   <span id="result-count" role="status"></span>
   <button id="grid" aria-pressed="true">Grid</button>
@@ -123,7 +123,7 @@ function collectionData(catalogue,inventory){
     const group=/^(?:[23]x)?1000$/.test(pieces)||pieces==='1500'?'1000':pieces;
     const label=row['Display Label']||(/^\d+$/.test(number)?'No.'+number:number);
     const done=entry?.Completed==='Yes', progress=entry?.Progress;
-    let status=!entry?'Not owned':done?'Completed':'Not completed';
+    let status=!entry?'Never owned':done?'Completed':'Not completed';
     if(progress){
       const [count,total]=progress.split(' of ').map(Number);
       status=count<total?'Partial - '+progress+' complete':'Completed ('+progress+' puzzles)';
@@ -194,8 +194,8 @@ function dashboard(){
   const components=owned.reduce((sum,p)=>sum+componentCount(p.pieces),0);
   const shared=missing.filter(p=>p.matches.length).length;
   el('progress-title').textContent='Collection progress · '+percentage(done,owned.length)+' completed';
-  const metrics=[[components,'Individual puzzles'],[partial.length,'Partial sets'],[missing.length,'Unowned editions'],
-    [percentage(owned.length,puzzles.length),'Catalogue owned']];
+  const metrics=[[components,'Individual puzzles'],[partial.length,'Partial sets'],[missing.length,'Never owned'],
+    [percentage(owned.length,puzzles.length),'Catalogue ever owned']];
   const rows=ordered(puzzles.map(p=>p.series),seriesOrder).map(series=>{
     const editions=puzzles.filter(p=>p.series===series);
     const have=editions.filter(p=>p.owned).length;
@@ -204,16 +204,16 @@ function dashboard(){
       '</td><td>'+percentage(finished,have)+(have?'<progress aria-label="'+esc(series)+' completed" max="'+have+'" value="'+finished+'"></progress>':'')+'</td></tr>';
   });
   el('overview').innerHTML='<div class="metrics">'+metrics.map(([value,label])=>'<div><strong>'+value+'</strong>'+label+'</div>').join('')+
-    '</div><table aria-label="Progress by series"><thead><tr><th>Series</th><th>Owned / known</th><th>Done</th><th>Left</th><th>Done %</th></tr></thead><tbody>'+
-    rows.join('')+'</tbody></table><p>Totals cover the whole collection. A box with a completed photo counts once, including partial sets. Individual puzzles count each component in a set.</p>'+
+    '</div><table aria-label="Progress by series"><thead><tr><th>Series</th><th>Ever owned / known</th><th>Done</th><th>Left</th><th>Done %</th></tr></thead><tbody>'+
+    rows.join('')+'</tbody></table><p>Totals include boxes passed on after completion. A box with a completed photo counts once, including partial sets. Individual puzzles count each component in a set.</p>'+
     partial.map(p=>'<a href="?puzzle='+encodeURIComponent(p.id)+'">'+esc(p.title)+' · '+esc(p.status)+'</a>').join(' · ');
-  el('shopping-summary').textContent=missing.length+' unowned editions · '+shared+' share artwork with your collection. Matching Retro reissues are grouped with the original artwork.';
+  el('shopping-summary').textContent=missing.length+' editions never owned · '+shared+' share artwork with past or current boxes. Matching Retro reissues are grouped with the original artwork.';
 }
 function designNote(p){
   if(p.owned)return '';
-  if(!p.matches.length)return shopping?'<div class="match">Artwork missing from collection</div>':'';
+  if(!p.matches.length)return shopping?'<div class="match">Artwork never owned</div>':'';
   const links=p.matches.map(m=>'<a href="?puzzle='+encodeURIComponent(m.id)+'">'+esc(m.pieces)+' pieces · '+esc(m.id)+'</a>');
-  return '<div class="match shared">Artwork already owned · '+links.join(', ')+'</div>';
+  return '<div class="match shared">Artwork owned now or previously · '+links.join(', ')+'</div>';
 }
 function searchMatches(p,query){
   const fields=[p.title,p.number,p.series,p.type,p.pieces,p.heading,p.itemNumber,p.id,p.artworkId];
@@ -342,7 +342,7 @@ async function init(){
     }
     for(const p of puzzles)p.matches=p.owned?[]:designs.get(p.artworkId)||[];
     const ownedCount=puzzles.filter(p=>p.owned).length,done=puzzles.filter(p=>p.done).length;
-    document.getElementById('stats').innerHTML=[['Owned',ownedCount],['Completed',done],['Remaining',ownedCount-done]].map(([label,n])=>'<div class="stat"><strong>'+n+'</strong><span>'+label+'</span></div>').join('');
+    document.getElementById('stats').innerHTML=[['Ever owned',ownedCount],['Completed',done],['Remaining',ownedCount-done]].map(([label,n])=>'<div class="stat"><strong>'+n+'</strong><span>'+label+'</span></div>').join('');
     document.getElementById('piece-options').innerHTML='<label><input type="checkbox" id="all-pieces" checked> All piece counts</label>'+ordered(puzzles.map(p=>p.group),groupOrder).map(g=>'<label><input type="checkbox" data-group value="'+esc(g)+'" checked> '+(g==='1000'?'1000 (incl. 1500)':g==='24x54'?'24 × 54 (Advent calendars)':g==='500/500/1000'?'500/500/1000 (mixed set)':g==='Unknown'?'Unknown piece count':esc(g))+'</label>').join('');
     const series=['All',...ordered(puzzles.map(p=>p.series),seriesOrder)];
     document.getElementById('nav').innerHTML=series.map(s=>'<button data-series="'+esc(s)+'" class="'+(s==='All'?'active':'')+'" aria-pressed="'+(s==='All')+'">'+esc(s)+'</button>').join('');
