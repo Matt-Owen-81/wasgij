@@ -48,6 +48,13 @@ Use two digits for numeric numbers below 10. Descriptive identifiers (e.g. `No.V
 
 The [website](https://matt-owen-81.github.io/wasgij/) defaults to owned puzzles and can also display known unowned catalogue editions. The [illustrated collection](PUZZLE_COLLECTION.md) remains owned-only. [Hints](HINTS_COLLECTION.md) distinguishes historical 150-piece artwork; missing official hints are explicitly marked. GitHub Pages publishes main/root with Actions enabled and `.nojekyll`.
 
+### Browsing and shopping
+
+- **Collection progress** shows ownership and completion by series across the full archive. Left means owned boxes without a standard completion photo. A partial set counts once towards completion. The individual puzzle count includes each component inside a set, regardless of completion.
+- **Shopping list** opens unowned editions in compact view. Filter by artwork to avoid buying the same design in a different edition. Matching artwork links to the owned edition. This compares Artwork IDs across known editions only. Return to **Collection** to restore the previous view.
+- Search by title, item number, ID or a series and number such as `Original 21`. A search such as `Retro Original 1` looks up the base series and number. It does not establish that every result had a Retro release. A standalone `Retro` search finds references labelled Retro in the artwork URL.
+- Each W number links to one edition. **Copy view link** includes the filters, layout and search text. **Remember filters on this device** is optional and uses browser storage. A shared URL takes precedence. Uncheck the option to remove saved preferences, or use **Reset filters** to return to Owned with all sizes selected.
+
 ### How the website reads the archive
 
 The site reads the two CSVs directly. It joins the inventory to the catalogue by **Puzzle ID** and looks up reference images by **Artwork ID**. Search for either ID to find an edition or all editions sharing its design. Markdown remains available for browsing and is checked against the CSVs.

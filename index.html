@@ -5,11 +5,84 @@
 :root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#1d2934;background:#f4f7fa}*{box-sizing:border-box}body{margin:0}header{background:linear-gradient(125deg,#16385c,#187b8c);color:white;padding:3.5rem max(1rem,calc((100vw - 1150px)/2)) 2.5rem}h1{font-size:clamp(2rem,5vw,3.4rem);margin:.2rem 0}.subtitle{opacity:.9;max-width:60ch}.wrap{max-width:1150px;margin:auto;padding:1.5rem 1rem 4rem}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:-3rem 0 2rem;position:relative}.stat{background:white;border-radius:16px;padding:1.3rem;box-shadow:0 6px 24px #18334d19}.stat strong{display:block;font-size:2rem;color:#145d79}.stat span{color:#526576}.toolbar{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin:1.5rem 0}.toolbar input,.toolbar select{border:1px solid #cdd7df;border-radius:10px;padding:.8rem;background:white;font:inherit;min-width:190px;flex:1}.series-nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}.series-nav button{border:1px solid #bfd2dd;background:white;border-radius:100px;padding:.55rem .85rem;cursor:pointer}.series-nav button.active{background:#145d79;color:white;border-color:#145d79}.series{margin:2rem 0}.series h2{font-size:1.55rem;margin:0 0 1rem}.series h2 small{font-size:.85rem;font-weight:normal;color:#526576}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}.card{background:white;border-radius:16px;overflow:hidden;box-shadow:0 3px 14px #18334d14;display:flex;flex-direction:column}.cover{background:#e8edf1;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;overflow:hidden}.cover img{width:100%;height:100%;object-fit:contain}.body{padding:1rem;flex:1}.body h3{font-size:1.05rem;margin:.5rem 0}.meta{color:#60717f;font-size:.9rem}.badge{display:inline-block;border-radius:99px;padding:.25rem .65rem;font-size:.78rem;font-weight:700;background:#fff0d4;color:#875600}.badge.done{background:#d9f4e6;color:#11603a}.photos{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem}.photos a{font-size:.82rem;color:#12617d}.empty{padding:2rem;background:white;border-radius:14px}footer{color:#667987;text-align:center;padding:2rem}.error{color:#9b2e27}a{color:#145d79}@media(max-width:600px){.stats{gap:.5rem}.stat{padding:.8rem}.stat strong{font-size:1.6rem}.stat span{font-size:.78rem}header{padding-bottom:4rem}}
 .piece-group{margin:2.5rem 0}.piece-group>h2{font-size:1.85rem;border-bottom:2px solid #bfd2dd;padding-bottom:.6rem;margin-bottom:.4rem}.piece-group h2 small,.series h3 small{font-size:.85rem;font-weight:normal;color:#526576}.series h3{font-size:1.35rem;margin:0 0 1rem;padding:.65rem .85rem;background:#e3edf3;border-radius:8px}.body h4{font-size:1.05rem;margin:.5rem 0}.group-note,.artwork-source{color:#60717f;font-size:.85rem}.artwork-source{margin-top:.35rem}.group-note{margin:0 0 1.2rem}
 .piece-filter{border:1px solid #cdd7df;border-radius:10px;background:white;padding:.65rem 1rem 1rem;margin:0 0 1.5rem;min-width:0}.piece-filter legend{font-weight:600;color:#145d79;padding:0 .35rem}.piece-filter #piece-options{display:flex;flex-wrap:wrap;gap:.65rem 1.2rem;align-items:center}.piece-filter label{display:inline-flex;align-items:center;gap:.4rem;cursor:pointer;padding:.25rem 0}.piece-filter input{width:1.15rem;height:1.15rem;accent-color:#145d79;flex:none}.piece-filter input:focus-visible{outline:2px solid #145d79;outline-offset:3px}
+
+.stats{margin-bottom:1rem}
+.dashboard{background:white;border:1px solid #d5e2e8;border-radius:14px;margin-bottom:1.5rem}
+.dashboard summary{cursor:pointer;padding:1rem;color:#145d79;font-weight:700}
+#overview{padding:0 1rem 1rem}
+.metrics{display:flex;flex-wrap:wrap;gap:.75rem 2rem;border-top:1px solid #e3edf3;padding:1rem 0}
+.metrics strong{font-size:1.35rem;display:block;color:#164761}
+.dashboard table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.dashboard th,.dashboard td{text-align:right;padding:.55rem .3rem;border-bottom:1px solid #e3edf3}
+.dashboard th:first-child{text-align:left}
+.dashboard progress{display:block;width:100%;height:.5rem;accent-color:#187b8c}
+.muted,.dashboard p{color:#526576;font-size:.88rem}
+.actions,.results,.share-row{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
+.actions button,.results button,#share-link,.actions select{font:inherit;font-size:.9rem;font-weight:600;background:white;color:#145d79;border:1px solid #bfd2dd;border-radius:10px;padding:.65rem .85rem;cursor:pointer;min-height:42px}
+.actions button[aria-pressed=true],.results button[aria-pressed=true]{background:#145d79;color:white;border-color:#145d79}
+.actions label{display:flex;align-items:center;gap:.35rem;font-size:.9rem;margin-left:auto}
+.actions input{accent-color:#145d79;width:1.1rem;height:1.1rem}
+#shopping-panel{background:#e4f2ef;border-left:4px solid #187b8c;border-radius:6px;padding:.8rem 1rem;margin-top:1rem}
+#shopping-panel p{margin:0 0 .6rem}
+#shopping-panel select{font:inherit;padding:.55rem;max-width:100%;border:1px solid #8eb2ba;border-radius:8px;background:white}
+.toolbar{margin:1rem 0}.toolbar input{flex:2}
+.results{border-top:1px solid #cdd7df;padding-top:1rem}
+#result-count{margin-right:auto;font-weight:600}
+#share-url{width:100%;padding:.6rem;margin:.5rem 0}
+.card .body{min-width:0;overflow-wrap:anywhere}
+.card .id-link{font-size:.82rem;font-weight:600;display:inline-block;margin-left:.6rem}
+.card .match{padding:.5rem .65rem;font-size:.85rem;border-radius:8px;background:#e4f2ef;color:#13584d;margin-top:.55rem}
+.card .shared{background:#fff0d4;color:#704300}
+.photos:empty{display:none}
+#collection.compact .grid{display:flex;flex-direction:column;gap:.55rem}
+.compact .card{flex-direction:row;border-radius:10px;align-items:stretch}
+.compact .cover{width:115px;flex:none;aspect-ratio:auto;padding:.3rem}
+.compact .cover img{max-height:118px;align-self:center;height:auto}
+.compact .body{padding:.65rem .85rem}
+.compact h4,.compact .photos{margin:.35rem 0}
+.compact .artwork-source{display:none}
+.compact .piece-group,.compact .series{margin:1.2rem 0}
+.compact .series h3{font-size:1rem}
+.compact .piece-group>h2{font-size:1.3rem}
+:focus-visible{outline:3px solid #c27400;outline-offset:3px}
+@media(max-width:600px){
+  .dashboard th,.dashboard td{font-size:.78rem;padding:.5rem .15rem;overflow-wrap:anywhere}
+  #overview{padding:0 .55rem .8rem}
+  .actions label{margin-left:0}
+  .actions button,.results button{padding:.55rem .65rem}
+  .toolbar input{flex-basis:100%}
+  .toolbar select{min-width:0;width:100%;font-size:.9rem;padding:.7rem .35rem}
+  .compact .cover{width:26%}.compact .body{padding:.6rem}
+  .compact .meta,.compact .card .match{font-size:.8rem}
+  .compact .body h4{font-size:.95rem}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat{padding:.65rem .45rem}
+  .stat span{font-size:.73rem}
+  .results #result-count{width:100%}
+}
 </style></head><body>
 <header><h1>🧩 Wasgij Puzzle Collection</h1><p class="subtitle">A visual catalogue of my Wasgij puzzles, including box artwork and completed puzzles. Organised by piece count and series. Reference box artwork comes from the hints collection where available; completed photographs are from my GitHub archive.</p></header>
 <main class="wrap"><div id="stats" class="stats"><div class="stat"><strong>—</strong><span>Owned</span></div><div class="stat"><strong>—</strong><span>Completed</span></div><div class="stat"><strong>—</strong><span>Remaining</span></div></div>
-<div class="toolbar"><input id="search" type="search" placeholder="Search titles, numbers or series…" aria-label="Search puzzles"><select id="ownership" aria-label="Ownership filter"><option value="owned">Owned</option><option value="unowned">Not owned</option><option value="all">All ownership</option></select><select id="status" aria-label="Completion filter"><option value="all">All puzzles</option><option value="completed">Completed</option><option value="remaining">Not completed</option><option value="partial">Partially completed</option></select></div><fieldset id="pieces" class="piece-filter"><legend>Piece counts</legend><div id="piece-options"></div></fieldset>
-<nav id="nav" class="series-nav" aria-label="Filter by series"></nav><div id="collection" aria-live="polite">Loading collection…</div></main>
+<details class="dashboard"><summary id="progress-title">Collection progress</summary><div id="overview"></div></details>
+<div class="actions">
+  <button id="browse" aria-pressed="true">Collection</button>
+  <button id="shop" aria-pressed="false">Shopping list</button>
+  <button id="reset">Reset filters</button>
+  <label><input type="checkbox" id="remember"> Remember filters on this device</label>
+</div>
+<div id="shopping-panel" hidden>
+  <p id="shopping-summary"></p>
+  <select id="design" aria-label="Shopping artwork"><option value="all">All unowned editions</option><option value="new">Artwork missing from collection</option><option value="shared">Artwork already owned</option></select>
+</div>
+<div class="toolbar"><input id="search" type="search" placeholder="Title, series, number, item or ID…" aria-label="Search puzzles"><select id="ownership" aria-label="Ownership filter"><option value="owned">Owned</option><option value="unowned">Not owned</option><option value="all">All ownership</option></select><select id="status" aria-label="Completion filter"><option value="all">All puzzles</option><option value="completed">Completed</option><option value="remaining">Not completed</option><option value="partial">Partially completed</option></select></div><fieldset id="pieces" class="piece-filter"><legend>Piece counts</legend><div id="piece-options"></div></fieldset>
+<nav id="nav" class="series-nav" aria-label="Filter by series"></nav><div class="results">
+  <span id="result-count" role="status"></span>
+  <button id="grid" aria-pressed="true">Grid</button>
+  <button id="list" aria-pressed="false">Compact list</button>
+  <button id="copy">Copy view link</button>
+</div>
+<span id="feedback" class="muted" role="status"></span>
+<input id="share-url" aria-label="View link" readonly hidden>
+<div id="collection" aria-live="polite">Loading collection…</div></main>
 <footer>Reference artwork: <a href="HINTS_COLLECTION.md">hints collection</a>. Collection data and photographs are maintained in the <a href="https://github.com/Matt-Owen-81/wasgij">Wasgij archive</a>.</footer>
 <script>
 let puzzles=[],selected='All';
@@ -100,6 +173,118 @@ function recoverCover(img){
     link.textContent='Box image unavailable';
   }
 }
+const el=id=>document.getElementById(id);
+const storageKey='wasgij.filters.v1';
+let shopping=false, compact=false, previousView=null;
+const boxes=()=>[...document.querySelectorAll('#piece-options input[data-group]')];
+const pressed=(id,on)=>el(id).setAttribute('aria-pressed',String(on));
+function percentage(count,total){
+  return total?(100*count/total).toFixed(1)+'%':'—';
+}
+function componentCount(pieces){
+  if(pieces==='Unknown')return 0;
+  if(pieces.includes('/'))return pieces.split('/').length;
+  return pieces.includes('x')?Number(pieces.split('x')[0]):1;
+}
+function dashboard(){
+  const owned=puzzles.filter(p=>p.owned);
+  const missing=puzzles.filter(p=>!p.owned);
+  const done=owned.filter(p=>p.done).length;
+  const partial=owned.filter(p=>/^Partial/.test(p.status));
+  const components=owned.reduce((sum,p)=>sum+componentCount(p.pieces),0);
+  const shared=missing.filter(p=>p.matches.length).length;
+  el('progress-title').textContent='Collection progress · '+percentage(done,owned.length)+' completed';
+  const metrics=[[components,'Individual puzzles'],[partial.length,'Partial sets'],[missing.length,'Unowned editions'],
+    [percentage(owned.length,puzzles.length),'Catalogue owned']];
+  const rows=ordered(puzzles.map(p=>p.series),seriesOrder).map(series=>{
+    const editions=puzzles.filter(p=>p.series===series);
+    const have=editions.filter(p=>p.owned).length;
+    const finished=editions.filter(p=>p.done).length;
+    return '<tr><th scope="row">'+esc(series)+'</th><td>'+have+' / '+editions.length+'</td><td>'+finished+'</td><td>'+(have-finished)+
+      '</td><td>'+percentage(finished,have)+(have?'<progress aria-label="'+esc(series)+' completed" max="'+have+'" value="'+finished+'"></progress>':'')+'</td></tr>';
+  });
+  el('overview').innerHTML='<div class="metrics">'+metrics.map(([value,label])=>'<div><strong>'+value+'</strong>'+label+'</div>').join('')+
+    '</div><table aria-label="Progress by series"><thead><tr><th>Series</th><th>Owned / known</th><th>Done</th><th>Left</th><th>Done %</th></tr></thead><tbody>'+
+    rows.join('')+'</tbody></table><p>Totals cover the whole collection. A box with a completed photo counts once, including partial sets. Individual puzzles count each component in a set.</p>'+
+    partial.map(p=>'<a href="?puzzle='+encodeURIComponent(p.id)+'">'+esc(p.title)+' · '+esc(p.status)+'</a>').join(' · ');
+  el('shopping-summary').textContent=missing.length+' unowned editions · '+shared+' share artwork with your collection. Matching Retro reissues are grouped with the original artwork.';
+}
+function designNote(p){
+  if(p.owned)return '';
+  if(!p.matches.length)return shopping?'<div class="match">Artwork missing from collection</div>':'';
+  const links=p.matches.map(m=>'<a href="?puzzle='+encodeURIComponent(m.id)+'">'+esc(m.pieces)+' pieces · '+esc(m.id)+'</a>');
+  return '<div class="match shared">Artwork already owned · '+links.join(', ')+'</div>';
+}
+function searchMatches(p,query){
+  const fields=[p.title,p.number,p.series,p.type,p.pieces,p.heading,p.itemNumber,p.id,p.artworkId];
+  if(/^W\d{4,}$/i.test(query))return p.id.toLowerCase()===query;
+  if(/^A\d{4,}$/i.test(query))return p.artworkId?.toLowerCase()===query;
+  // Retro is an alias for matching base-series artwork, not a separate inventory row.
+  if(/^retro\b/.test(query)){
+    if(!['Original','Destiny','Mystery'].includes(p.series))return false;
+    if(query==='retro')return /retro/i.test(p.hintBox);
+    query=query.replace(/^retro\s*/,'');
+  }
+  const number=query.match(/^(original|mystery|destiny|christmas|junior)\s+(?:no\.?\s*)?(\d+)$/);
+  if(number)return p.series.toLowerCase()===number[1] && Number(p.number)===Number(number[2]);
+  return fields.join(' ').toLowerCase().includes(query);
+}
+function syncPieces(){
+  const inputs=boxes(), count=inputs.filter(b=>b.checked).length;
+  el('all-pieces').checked=count===inputs.length;
+  el('all-pieces').indeterminate=count>0&&count<inputs.length;
+}
+function view(){
+  return {ownership:el('ownership').value,status:el('status').value,series:selected,
+    q:el('search').value,layout:compact?'list':'grid',mode:shopping?'shop':'browse',
+    design:el('design').value,pieces:boxes().filter(b=>b.checked).map(b=>b.value).join(',')};
+}
+function restore(state={}){
+  shopping=state.mode==='shop';
+  compact=state.layout==='list';
+  selected=puzzles.some(p=>p.series===state.series)?state.series:'All';
+  el('ownership').value=shopping?'unowned':['all','unowned'].includes(state.ownership)?state.ownership:'owned';
+  el('status').value=!shopping&&['completed','remaining','partial'].includes(state.status)?state.status:'all';
+  el('search').value=state.q||'';
+  el('design').value=shopping&&['new','shared'].includes(state.design)?state.design:'all';
+  const sizes=typeof state.pieces==='string'?state.pieces.split(','):null;
+  for(const b of boxes())b.checked=!sizes||sizes.includes(b.value);
+  syncPieces();
+  render();
+}
+function save(){
+  try{
+    if(el('remember').checked)localStorage.setItem(storageKey,JSON.stringify(view()));
+    else localStorage.removeItem(storageKey);
+  }catch{
+    el('remember').checked=false;
+    el('feedback').textContent='This browser cannot save filters.';
+  }
+}
+function shareURL(){
+  const url=new URL(document.baseURI);
+  url.search='';url.hash='';
+  for(const [name,value] of Object.entries(view()))url.searchParams.set(name,value);
+  return url.href;
+}
+function startView(){
+  const params=new URL(document.baseURI).searchParams;
+  let saved=null;
+  try{saved=JSON.parse(localStorage.getItem(storageKey));}catch{}
+  el('remember').checked=!!saved;
+  if(params.has('puzzle'))restore({ownership:'all',q:params.get('puzzle')});
+  else if(params.has('mode'))restore(Object.fromEntries(params));
+  else restore(saved||{});
+}
+function changed(){
+  el('share-url').hidden=true;
+  el('feedback').textContent='';
+  if(el('remember').checked)save();
+  if(new URL(document.baseURI).searchParams.has('mode')||new URL(document.baseURI).searchParams.has('puzzle')){
+    history.replaceState(null,'',shareURL());
+  }
+}
+function update(){render();changed();}
 function card(p){
   const box=p.photos.find(x=>x.includes('/box/')),fallback=box?imgUrl(box):'';
   const cover=p.hintBox||fallback;
@@ -107,15 +292,27 @@ function card(p){
   const partial=/partial/i.test(p.status);
   return '<article class="card"><a class="cover" '+(cover?'href="'+esc(cover)+'" target="_blank" rel="noopener"':'')+'>'+
     (cover?'<img loading="lazy" decoding="async" data-fallback="'+esc(fallback)+'" src="'+esc(cardPreview(p,cover))+'" alt="'+esc(p.title)+' box artwork">':'<span>Box image unavailable</span>')+
-    '</a><div class="body"><span class="badge '+(p.done&&!partial?'done':'')+'">'+esc(p.status)+'</span><h4>'+esc(p.heading)+'</h4><div class="meta">'+esc(p.pieces)+(p.pieces==='Unknown'?' piece count':' pieces')+' · '+esc(p.series)+(p.itemNumber?' · Item '+esc(p.itemNumber):'')+'</div>'+
+    '</a><div class="body"><span class="badge '+(p.done&&!partial?'done':'')+'">'+esc(p.status)+'</span><a class="id-link" href="?puzzle='+encodeURIComponent(p.id)+'">'+esc(p.id)+'</a><h4>'+esc(p.heading)+'</h4><div class="meta">'+esc(p.pieces)+(p.pieces==='Unknown'?' piece count':' pieces')+' · '+esc(p.series)+(p.itemNumber?' · Item '+esc(p.itemNumber):'')+'</div>'+
     (p.hintBox&&!p.hintBox.includes('/images/puzzle/')?'<div class="meta artwork-source">Reference artwork</div>':'')+
-    '<div class="photos">'+completed.map((path,i)=>'<a href="'+esc(imgUrl(path))+'" target="_blank" rel="noopener">View completed photo'+(completed.length>1?' '+(i+1):'')+' ↗</a>').join('')+'</div></div></article>';
+    designNote(p)+'<div class="photos">'+completed.map((path,i)=>'<a href="'+esc(imgUrl(path))+'" target="_blank" rel="noopener">View completed photo'+(completed.length>1?' '+(i+1):'')+' ↗</a>').join('')+'</div></div></article>';
 }
 function render(){
-  const query=document.getElementById('search').value.toLowerCase(),status=document.getElementById('status').value,sizes=new Set([...document.querySelectorAll('#piece-options input[data-group]:checked')].map(input=>input.value));
+  const query=document.getElementById('search').value.trim().toLowerCase(),status=document.getElementById('status').value,sizes=new Set([...document.querySelectorAll('#piece-options input[data-group]:checked')].map(input=>input.value));
   const ownership=document.getElementById('ownership').value;
-  const visible=puzzles.filter(p=>(ownership==='all'||(ownership==='owned'&&p.owned)||(ownership==='unowned'&&!p.owned))&&(selected==='All'||p.series===selected)&&sizes.has(p.group)&&[p.title,p.number,p.series,p.type,p.pieces,p.heading,p.itemNumber,p.id,p.artworkId].join(' ').toLowerCase().includes(query)&&(status==='all'||(status==='completed'&&p.done)||(status==='remaining'&&p.owned&&!p.done)||(status==='partial'&&/partial/i.test(p.status))));
+  const visible=puzzles.filter(p=>(ownership==='all'||(ownership==='owned'&&p.owned)||(ownership==='unowned'&&!p.owned))&&(selected==='All'||p.series===selected)&&sizes.has(p.group)&&searchMatches(p,query)&&(!shopping||el('design').value==='all'||(el('design').value==='shared')===Boolean(p.matches.length))&&(status==='all'||(status==='completed'&&p.done)||(status==='remaining'&&p.owned&&!p.done)||(status==='partial'&&/partial/i.test(p.status))));
   const container=document.getElementById('collection');
+  container.className=compact?'compact':'';
+  el('result-count').textContent=visible.length+(visible.length===1?' edition':' editions');
+  pressed('shop',shopping);pressed('browse',!shopping);
+  pressed('list',compact);pressed('grid',!compact);
+  el('shopping-panel').hidden=!shopping;
+  el('ownership').hidden=shopping;
+  el('status').hidden=shopping;
+  document.querySelectorAll('#nav button').forEach(button=>{
+    const active=button.dataset.series===selected;
+    button.classList.toggle('active',active);
+    button.setAttribute('aria-pressed',String(active));
+  });
   container.innerHTML=visible.length?ordered(visible.map(p=>p.group),groupOrder).map(group=>{
     const items=visible.filter(p=>p.group===group);
     return '<section class="piece-group"><h2>'+(group==='24x54'?'24 × 54-piece Advent calendars':group==='Unknown'?'Unknown piece count':esc(group)+'-piece puzzles')+' <small>'+items.length+' puzzles</small></h2>'+
@@ -138,23 +335,62 @@ async function init(){
       return response.text();
     }));
     puzzles=collectionData(catalogue,inventory);
+    const designs=new Map();
+    for(const p of puzzles.filter(p=>p.owned&&p.artworkId)){
+      if(!designs.has(p.artworkId))designs.set(p.artworkId,[]);
+      designs.get(p.artworkId).push(p);
+    }
+    for(const p of puzzles)p.matches=p.owned?[]:designs.get(p.artworkId)||[];
     const ownedCount=puzzles.filter(p=>p.owned).length,done=puzzles.filter(p=>p.done).length;
     document.getElementById('stats').innerHTML=[['Owned',ownedCount],['Completed',done],['Remaining',ownedCount-done]].map(([label,n])=>'<div class="stat"><strong>'+n+'</strong><span>'+label+'</span></div>').join('');
     document.getElementById('piece-options').innerHTML='<label><input type="checkbox" id="all-pieces" checked> All piece counts</label>'+ordered(puzzles.map(p=>p.group),groupOrder).map(g=>'<label><input type="checkbox" data-group value="'+esc(g)+'" checked> '+(g==='1000'?'1000 (incl. 1500)':g==='24x54'?'24 × 54 (Advent calendars)':g==='500/500/1000'?'500/500/1000 (mixed set)':g==='Unknown'?'Unknown piece count':esc(g))+'</label>').join('');
     const series=['All',...ordered(puzzles.map(p=>p.series),seriesOrder)];
     document.getElementById('nav').innerHTML=series.map(s=>'<button data-series="'+esc(s)+'" class="'+(s==='All'?'active':'')+'" aria-pressed="'+(s==='All')+'">'+esc(s)+'</button>').join('');
-    document.getElementById('nav').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;selected=e.target.dataset.series;document.querySelectorAll('#nav button').forEach(b=>{b.classList.toggle('active',b===e.target);b.setAttribute('aria-pressed',String(b===e.target))});render()});render();
+    dashboard();
+    el('nav').addEventListener('click',e=>{
+      if(e.target.tagName!=='BUTTON')return;
+      selected=e.target.dataset.series;
+      update();
+    });
+    el('search').addEventListener('input',update);
+    el('ownership').addEventListener('change',()=>{el('status').value='all';update()});
+    for(const id of ['status','design'])el(id).addEventListener('change',update);
+    el('pieces').addEventListener('change',e=>{
+      if(e.target===el('all-pieces'))boxes().forEach(box=>box.checked=e.target.checked);
+      syncPieces();
+      update();
+    });
+    el('shop').addEventListener('click',()=>{
+      if(shopping)return;
+      previousView=view();
+      restore({mode:'shop',layout:'list'});
+      changed();
+    });
+    el('browse').addEventListener('click',()=>{
+      if(!shopping)return;
+      restore(previousView||{});
+      changed();
+    });
+    el('reset').addEventListener('click',()=>{
+      previousView=null;
+      restore();
+      changed();
+    });
+    for(const id of ['grid','list'])el(id).addEventListener('click',()=>{compact=id==='list';update()});
+    el('remember').addEventListener('change',save);
+    el('copy').addEventListener('click',async()=>{
+      const url=shareURL();
+      try{
+        await navigator.clipboard.writeText(url);
+        el('feedback').textContent='View link copied';
+      }catch{
+        const field=el('share-url');
+        field.value=url;field.hidden=false;field.select();
+        el('feedback').textContent='Copy the selected link';
+      }
+    });
+    startView();
   }catch(e){document.getElementById('collection').innerHTML='<p class="error">'+esc(e.message)+'. Please try again later.</p>'}
 }
-document.getElementById('search').addEventListener('input',render);
-document.getElementById('ownership').addEventListener('change',()=>{document.getElementById('status').value='all';render()});
-document.getElementById('status').addEventListener('change',render);
-document.getElementById('pieces').addEventListener('change',e=>{
-  const all=document.getElementById('all-pieces'), boxes=[...document.querySelectorAll('#piece-options input[data-group]')];
-  if(e.target===all)boxes.forEach(box=>{box.checked=all.checked;});
-  const count=boxes.filter(box=>box.checked).length;
-  all.checked=count===boxes.length;all.indeterminate=count>0&&count<boxes.length;
-  render();
-});
 init();
 </script></body></html>
