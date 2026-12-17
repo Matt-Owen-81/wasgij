@@ -33,13 +33,17 @@ export async function checkSite(read, known, owned, check, files) {
   await vm.runInContext(script,context,{timeout:5000});
   const puzzles = vm.runInContext('puzzles',context);
   const collection = get('collection');
+  if (collection.innerHTML?.includes('<p class="error">')) {
+    check(false,'Website failed to load: '+collection.innerHTML.replace(/<[^>]+>/g,''));
+    return;
+  }
   const cards = () => (collection.innerHTML.match(/<article class="card">/g)||[]).length;
   const rows = [...known,...owned.filter(o=>!known.some(k=>k.id===o.id))];
   check(get('ownership').value==='owned' && cards()===owned.length,'Website default ownership');
   check(puzzles.length===rows.length && boxes?.every(b=>b.checked),'Website join or initial piece filters');
   for (const r of rows) {
     const o = owned.find(x=>x.id===r.id);
-    const p = puzzles.find(x=>x.type===r.s && x.number===r.n && x.title===r.t && x.pieces===(r.canonical||'Unknown'));
+    const p = puzzles.find(x=>x.type===r.s && x.number===r.n && x.title===(r.t||'Title pending') && x.pieces===(r.canonical||'Unknown'));
     check(p?.id===r.uid && p?.artworkId===r.art,'Website ID mismatch '+r.uid);
     const reference = r.reference?.startsWith('images/') ? new URL(r.reference,'https://example.invalid/').href : r.reference||'';
     check(p?.hintBox===reference,'Website cover '+r.uid);
