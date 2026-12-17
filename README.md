@@ -4,7 +4,13 @@ Personal archive of owned Wasgij jigsaws and photographs of completed puzzles.
 
 ## Collection at a glance
 
+<!-- BEGIN GENERATED statistics -->
+
 **112 owned** out of **177 known editions**, with **65 not owned**. Of the owned boxes, **60 count towards completion (53.6%)** and **52 have no standard completion photo**. Partial sets count once. The catalogue grows as editions are verified.
+
+**Partially completed** — Original No.21 Football Fever! (1 of 2)
+
+<!-- END GENERATED statistics -->
 
 [Browse the website](https://matt-owen-81.github.io/wasgij/) · [Illustrated collection](PUZZLE_COLLECTION.md) · [Hints and artwork](HINTS_COLLECTION.md)
 
@@ -25,7 +31,7 @@ Personal archive of owned Wasgij jigsaws and photographs of completed puzzles.
 
 ## Inventory
 
-Identify an edition by **series + number + piece count**, distinguishing genuine artwork variants by title and manufacturer item number where available, as with Imagine… No.01. Count each distinct owned box once. A matching finished-puzzle image marks it completed. A `2x1000` edition contains one 1000-piece standard puzzle and one 1000-piece puzzle reproducing the box image; it still counts as one owned entry. Multiple photos of the same puzzle count once. The Jubilee special has both puzzles completed, with two standard photographs archived (second completed 2026-11-22). Original No.21 Football Fever! (2x1000) is partially completed (1 of 2); puzzle 2 is complete and puzzle 1 remains unfinished; the completed second puzzle is archived as Puzzle2.jpg (the original Puzzle1.jpg was renamed). Partial sets with standard photos count once in the photo-based completed total. Completion is inferred from file presence, not independently verified from the photograph.
+Identify an edition by **series + number + piece count**, distinguishing genuine artwork variants by title and manufacturer item number where available, as with Imagine… No.01. Count each distinct owned box once. A matching finished-puzzle image marks it completed. A `2x1000` edition contains one 1000-piece standard puzzle and one 1000-piece puzzle reproducing the box image; it still counts as one owned entry. Multiple photos of the same puzzle count once. The Jubilee special has both puzzles completed, with two standard photographs archived (second completed 2026-11-22). The archived second puzzle of Original No.21 Football Fever! uses Puzzle2.jpg following its rename from Puzzle1.jpg. Partial sets with standard photos count once in the photo-based completed total. Completion is inferred from file presence, not independently verified from the photograph.
 
 The inventory records `Series`, `Number`, `Title`, `Piece Count`, `Owned`, `Completed`, `Notes`, `Puzzle ID`, `Box Photo`, `Puzzle Photos` and `Progress`. Unknown titles remain blank until confirmed.
 
@@ -79,6 +85,20 @@ The separate [catalogue CSV](catalogue.csv) began with **173 distinct listings**
 
 This is a **growing reference catalogue, not a guaranteed complete official history**: the official archive may omit historical editions, special releases, or listings not present in those pages. Some original editions have different piece counts from modern reissues. Do not automatically treat catalogue entries as owned or completed, and do not change archive image filenames solely to match official titles.
 
+## Regenerating the collection
+
+Update the CSVs and archive photos, then run these commands from the repository root using Node.js 24.
+
+```sh
+node scripts/validate.mjs --write
+node scripts/validate.mjs
+git diff -- README.md PUZZLE_COLLECTION.md
+```
+
+The first command rebuilds the marked statistics, overview tables, navigation and illustrated entries in memory. It writes changed Markdown only after the archive checks pass. Upload missing photographs to the feature branch before final regeneration. Commit the reviewed output alongside the data changes. The second command checks for stale output without writing files. Pull requests run this read-only check automatically.
+
+Keep introductions and commentary outside the generated regions. Edit individual notes in inventory.csv using the Notes column. Each run replaces the text between the generated markers. Keep historical details in the notes or in the surrounding prose. The generator leaves hints, instructions, CSVs and images untouched.
+
 ## Automated checks
 
 Run `node scripts/validate.mjs` from the repository root with Node.js 24. No package installation is required. The same command runs on pull requests targeting main, including drafts. A missing photo fails the check until the matching JPEG is pushed to the feature branch. Check the Actions log for the affected file or edition.
@@ -112,7 +132,7 @@ flowchart TD
     T --> K
     I --> K
     K --> L[Update inventory from box and standard photos]
-    L --> M[Update illustrated collection, hints and README totals] --> V[Verify links and counts in draft PR]
+    L --> M[Update hints and regenerate Markdown] --> V[Verify links and counts in draft PR]
     V --> N[User reviews and manually merges]
 ```
 
@@ -133,7 +153,7 @@ flowchart TD
     H -->|No| J[Keep standard JPEG only]
     I --> K[Update inventory and record partial progress]
     J --> K
-    K --> L[Update illustrated collection and README totals] --> V[Check links, counts and hints in draft PR]
+    K --> L[Regenerate Markdown] --> V[Check links, counts and hints in draft PR]
     V --> M[User reviews and manually merges]
 ```
 

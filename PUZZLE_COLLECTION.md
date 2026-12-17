@@ -4,6 +4,8 @@ Box photographs establish ownership. A matching standard puzzle photograph count
 
 ## 1. Overview
 
+<!-- BEGIN GENERATED overview -->
+
 | Piece-count group | Owned | Completed | Remaining |
 | --- | ---: | ---: | ---: |
 | 150 pieces | 5 | 5 | 0 |
@@ -22,9 +24,13 @@ Box photographs establish ownership. A matching standard puzzle photograph count
 | What if… | 1 | 0 | 1 |
 | **Total** | 112 | 60 | 52 |
 
-The 1000-piece group includes multi-puzzle editions (2x1000 and 3x1000) and Original No.22 (1500 pieces). The 500-piece edition is listed separately to preserve its identity. The 15th Anniversary special is displayed under Destiny, as in the hints collection; its archive type remains unchanged. Counts follow inventory completion (one entry per owned edition), including Football Fever! and the Jubilee special with standard completed photos. The Jubilee's second puzzle was completed on 2026-11-22; both standard puzzle photographs are archived.
+<!-- END GENERATED overview -->
+
+The 1000-piece group includes multi-puzzle editions (2x1000 and 3x1000) and Original No.22 (1500 pieces). The 500-piece edition is listed separately to preserve its identity. The 15th Anniversary special is displayed under Destiny, as in the hints collection; its archive type remains unchanged. Counts include partial sets with standard photos. The Jubilee's second puzzle was completed on 2026-11-22; both standard puzzle photographs are archived.
 
 ## 2. Puzzles by piece count
+
+<!-- BEGIN GENERATED puzzles -->
 
 [150 pieces](#150-piece-puzzles) · [500 pieces](#500-piece-puzzles) · [1000 pieces](#1000-piece-puzzles)
 
@@ -154,11 +160,11 @@ The 1000-piece group includes multi-puzzle editions (2x1000 and 3x1000) and Orig
 
 **Box photograph**
 
-<a href="images/box/Wasgij%20-%20Original%20-%20No.09%20(500)%20-%20Box.jpg"><img src="images/box/Wasgij%20-%20Original%20-%20No.09%20(500)%20-%20Box.jpg" alt="Home Improvements! 500-piece box" width="50%"></a>
+<a href="images/box/Wasgij%20-%20Original%20-%20No.09%20(500)%20-%20Box.jpg"><img src="images/box/Wasgij%20-%20Original%20-%20No.09%20(500)%20-%20Box.jpg" alt="Home Improvements! box" width="50%"></a>
 
 **Completed puzzle photograph**
 
-[![Home Improvements! 500-piece completed puzzle](images/puzzle/Wasgij%20-%20Original%20-%20No.09%20(500)%20-%20Puzzle.jpg)](images/puzzle/Wasgij%20-%20Original%20-%20No.09%20(500)%20-%20Puzzle.jpg)
+[![Home Improvements! completed puzzle](images/puzzle/Wasgij%20-%20Original%20-%20No.09%20(500)%20-%20Puzzle.jpg)](images/puzzle/Wasgij%20-%20Original%20-%20No.09%20(500)%20-%20Puzzle.jpg)
 
 ---
 
@@ -559,11 +565,11 @@ The 1000-piece group includes multi-puzzle editions (2x1000 and 3x1000) and Orig
 
 <a href="images/box/Wasgij%20-%20Original%20-%20No.21%20(1000)%20-%20Box.jpg"><img src="images/box/Wasgij%20-%20Original%20-%20No.21%20(1000)%20-%20Box.jpg" alt="Football Fever! box" width="50%"></a>
 
-**Completed puzzle 2 photograph**
-
-*Puzzle 1 remains unfinished.*
+**Completed puzzle photograph**
 
 [![Football Fever! completed puzzle 2](images/puzzle/Wasgij%20-%20Original%20-%20No.21%20(1000)%20-%20Puzzle2.jpg)](images/puzzle/Wasgij%20-%20Original%20-%20No.21%20(1000)%20-%20Puzzle2.jpg)
+
+**Notes:** Partial - 1 of 2 complete; Puzzle 2 completed and photographed; Puzzle 1 unfinished
 
 ---
 
@@ -646,7 +652,7 @@ The 1000-piece group includes multi-puzzle editions (2x1000 and 3x1000) and Orig
 
 <a href="images/box/Wasgij%20-%20Original%20-%20No.27%20(1000)%20-%20Box.jpg"><img src="images/box/Wasgij%20-%20Original%20-%20No.27%20(1000)%20-%20Box.jpg" alt="The 20th Party Parade! box" width="50%"></a>
 
-**Completed puzzle photograph**
+**Completed puzzle photographs**
 
 [![The 20th Party Parade! completed puzzle 1](images/puzzle/Wasgij%20-%20Original%20-%20No.27%20(1000)%20-%20Puzzle1.jpg)](images/puzzle/Wasgij%20-%20Original%20-%20No.27%20(1000)%20-%20Puzzle1.jpg)
 
@@ -980,7 +986,7 @@ The 1000-piece group includes multi-puzzle editions (2x1000 and 3x1000) and Orig
 
 [![Collector's Box Volume 1 completed puzzle](images/puzzle/Wasgij%20-%20Original%20-%20No.Volume1%20(1000)%20-%20Puzzle.jpg)](images/puzzle/Wasgij%20-%20Original%20-%20No.Volume1%20(1000)%20-%20Puzzle.jpg)
 
-**Notes:** Single 1000-piece collector's box puzzle featuring the box artwork; distinct from Original No.01 Sunday Drivers! (separately owned).
+**Notes:** Single 1000-piece collector's box puzzle featuring the box artwork. Distinct from Original No.01 Sunday Drivers!
 
 ---
 
@@ -1282,7 +1288,7 @@ The 1000-piece group includes multi-puzzle editions (2x1000 and 3x1000) and Orig
 
 <a href="images/box/Wasgij%20-%20Christmas%20-%20No.17%20(1000)%20-%20Box.jpg"><img src="images/box/Wasgij%20-%20Christmas%20-%20No.17%20(1000)%20-%20Box.jpg" alt="Elf Inspection! box" width="50%"></a>
 
-**Completed puzzle photograph**
+**Completed puzzle photographs**
 
 [![Elf Inspection! completed puzzle 1](images/puzzle/Wasgij%20-%20Christmas%20-%20No.17%20(1000)%20-%20Puzzle1.jpg)](images/puzzle/Wasgij%20-%20Christmas%20-%20No.17%20(1000)%20-%20Puzzle1.jpg)
 
@@ -1796,14 +1802,13 @@ The 1000-piece group includes multi-puzzle editions (2x1000 and 3x1000) and Orig
 
 <a href="images/box/Wasgij%20-%2015th%20Anniversary%20-%20No.00%20(2x1000)%20-%20Box.jpg"><img src="images/box/Wasgij%20-%2015th%20Anniversary%20-%20No.00%20(2x1000)%20-%20Box.jpg" alt="A Royal Knees-up! Queen's Jubilee Celebration box" width="50%"></a>
 
-**Completed puzzle 1 photograph**
+**Completed puzzle photographs**
 
-[![A Royal Knees-up! completed puzzle](images/puzzle/Wasgij%20-%2015th%20Anniversary%20-%20No.00%20(2x1000)%20-%20Puzzle.jpg)](images/puzzle/Wasgij%20-%2015th%20Anniversary%20-%20No.00%20(2x1000)%20-%20Puzzle.jpg)
+[![A Royal Knees-up! Queen's Jubilee Celebration completed puzzle](images/puzzle/Wasgij%20-%2015th%20Anniversary%20-%20No.00%20(2x1000)%20-%20Puzzle.jpg)](images/puzzle/Wasgij%20-%2015th%20Anniversary%20-%20No.00%20(2x1000)%20-%20Puzzle.jpg)
 
-**Completed puzzle 2 photograph**
+[![A Royal Knees-up! Queen's Jubilee Celebration completed puzzle 2](images/puzzle/Wasgij%20-%2015th%20Anniversary%20-%20No.00%20(2x1000)%20-%20Puzzle2.jpg)](images/puzzle/Wasgij%20-%2015th%20Anniversary%20-%20No.00%20(2x1000)%20-%20Puzzle2.jpg)
 
-[![A Royal Knees-up! second completed puzzle](images/puzzle/Wasgij%20-%2015th%20Anniversary%20-%20No.00%20(2x1000)%20-%20Puzzle2.jpg)](images/puzzle/Wasgij%20-%2015th%20Anniversary%20-%20No.00%20(2x1000)%20-%20Puzzle2.jpg)
-
+**Notes:** Both puzzles completed; 2 of 2 standard photos archived (second 2026-11-22)
 
 ---
 
@@ -1821,7 +1826,7 @@ The 1000-piece group includes multi-puzzle editions (2x1000 and 3x1000) and Orig
 
 <a href="images/box/Wasgij%20-%20Destiny%20-%20No.Volume1%20(3x1000)%20-%20Box.jpg"><img src="images/box/Wasgij%20-%20Destiny%20-%20No.Volume1%20(3x1000)%20-%20Box.jpg" alt="Collector's Box Volume 1 box" width="50%"></a>
 
-**Completed puzzle photograph**
+**Completed puzzle photographs**
 
 [![Collector's Box Volume 1 completed puzzle 1](images/puzzle/Wasgij%20-%20Destiny%20-%20No.Volume1%20(3x1000)%20-%20Puzzle1.jpg)](images/puzzle/Wasgij%20-%20Destiny%20-%20No.Volume1%20(3x1000)%20-%20Puzzle1.jpg)
 
@@ -1871,7 +1876,7 @@ The 1000-piece group includes multi-puzzle editions (2x1000 and 3x1000) and Orig
 
 [![If The Wheel Had Not Been Invented completed puzzle](images/puzzle/Wasgij%20-%20Imagine%E2%80%A6%20-%20No.02%20(1000)%20-%20Puzzle.jpg)](images/puzzle/Wasgij%20-%20Imagine%E2%80%A6%20-%20No.02%20(1000)%20-%20Puzzle.jpg)
 
-**Notes:** Free Wasgij Mini Colouring Book edition.
+**Notes:** Free Wasgij Mini Colouring Book edition
 
 ---
 
@@ -2322,3 +2327,5 @@ The 1000-piece group includes multi-puzzle editions (2x1000 and 3x1000) and Orig
 <a href="images/box/Wasgij%20-%20What%20if%E2%80%A6%20-%20No.01%20(1000)%20-%20Box.jpg"><img src="images/box/Wasgij%20-%20What%20if%E2%80%A6%20-%20No.01%20(1000)%20-%20Box.jpg" alt="...money grew on trees? box" width="50%"></a>
 
 ---
+
+<!-- END GENERATED puzzles -->
