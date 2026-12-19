@@ -1163,15 +1163,19 @@ The Destiny and Retro Destiny editions are grouped here by puzzle artwork, regar
 
 ### Special — A Royal Knees-up! Queen's Jubilee Celebration
 
-<!-- Historical verification: Pending images | Hint browsing grouping only; ownership catalogue lists 15th Anniversary No.00 -->
+<!-- Historical verification: Previously used a collector photograph of the completed 1953 Coronation puzzle as an unofficial reference. The archive retains that image. Hint 3 verified against that photograph and the owned box on 2026-12-19. -->
 
-[Historical puzzle reference](https://www.kevinsimon.co.uk/wasgij-15th-anniversary-completed-a-royal-kness-up-solution/) (not an official Wasgij product page). Listed as 15th Anniversary in the ownership catalogue; grouped with Destiny specials here for hint browsing. Official box and hint image URLs pending verification.
+Manufacturer item number: 17234.
 
-| Box image (main clue) | Hint 1 | Hint 2 |
-| --- | --- | --- |
-| <a href="images/puzzle/Wasgij%20-%2015th%20Anniversary%20-%20No.00%20(2x1000)%20-%20Reference.jpg"><img src="images/puzzle/Wasgij%20-%2015th%20Anniversary%20-%20No.00%20(2x1000)%20-%20Reference.jpg" alt="Archive photograph of completed 1953 Coronation puzzle, used as an unofficial reference" width="250"></a> | Not available | Not available |
+[Historical puzzle reference](https://www.kevinsimon.co.uk/wasgij-15th-anniversary-completed-a-royal-kness-up-solution/) (not an official Wasgij product page). Listed as 15th Anniversary in the ownership catalogue; grouped with Destiny specials here for hint browsing.
 
-*Archive photograph supplied by the collector, unchanged. This is a completed puzzle image, not official box artwork or an official hint.*
+**Reference artwork:** Manufacturer-printed Hint 3, showing the 1953 Coronation street party; supplied by the collector from the owned box reverse.
+
+**Hints:** Hints 1 and 2 unavailable. Hint 3 verified from the supplied photograph (2026-12-19); orientation, perspective, crop and lighting conservatively corrected.
+
+<a href="images/hints/Wasgij%20-%2015th%20Anniversary%20-%20No.00%20(2x1000)%20-%20Hint3.jpg"><img src="images/hints/Wasgij%20-%2015th%20Anniversary%20-%20No.00%20(2x1000)%20-%20Hint3.jpg" alt="A Royal Knees-up! Queen's Jubilee Celebration Hint 3" width="250"></a>
+
+[Archive box photograph](images/box/Wasgij%20-%2015th%20Anniversary%20-%20No.00%20(2x1000)%20-%20Box.jpg)
 
 ### No.01 — Road trip! (150 pieces)
 
