@@ -10,19 +10,19 @@
 | --- | ---: | ---: | ---: |
 | 150 pieces | 5 | 5 | 0 |
 | 500 pieces | 1 | 1 | 0 |
-| 1000 pieces | 107 | 54 | 53 |
-| **Total** | 113 | 60 | 53 |
+| 1000 pieces | 108 | 54 | 54 |
+| **Total** | 114 | 60 | 54 |
 
 | Type (display series) | Ever owned | Completed | Remaining |
 | --- | ---: | ---: | ---: |
-| Original | 45 | 28 | 17 |
+| Original | 46 | 28 | 18 |
 | Back to… | 2 | 2 | 0 |
 | Christmas | 13 | 4 | 9 |
 | Destiny | 28 | 13 | 15 |
 | Imagine… | 2 | 1 | 1 |
 | Mystery | 22 | 12 | 10 |
 | What if… | 1 | 0 | 1 |
-| **Total** | 113 | 60 | 53 |
+| **Total** | 114 | 60 | 54 |
 
 <!-- END GENERATED overview -->
 
@@ -632,6 +632,24 @@ The 1000-piece group includes multi-puzzle editions (2x1000 and 3x1000) and Orig
 **Completed puzzle photograph**
 
 [![A Very Merry Holiday! completed puzzle](images/puzzle/Wasgij%20-%20Original%20-%20No.24%20(1000)%20-%20Puzzle.jpg)](images/puzzle/Wasgij%20-%20Original%20-%20No.24%20(1000)%20-%20Puzzle.jpg)
+
+---
+
+##### No.26 — Celebrity Chief Chef!
+
+| Field | Value |
+| --- | --- |
+| Type | Original |
+| Number | 26 |
+| Title | Celebrity Chief Chef! |
+| Number of pieces | 1000 |
+| Status | **Not completed** |
+
+<!-- Hint box image: https://wasgij.com/cdn/shop/files/19150_Original-26-image.jpg -->
+
+**Box photograph**
+
+<a href="images/box/Wasgij%20-%20Original%20-%20No.26%20(1000)%20-%20Box.jpg"><img src="images/box/Wasgij%20-%20Original%20-%20No.26%20(1000)%20-%20Box.jpg" alt="Celebrity Chief Chef! box" width="50%"></a>
 
 ---
 
