@@ -10,8 +10,8 @@
 | --- | ---: | ---: | ---: |
 | 150 pieces | 5 | 5 | 0 |
 | 500 pieces | 1 | 1 | 0 |
-| 1000 pieces | 106 | 54 | 52 |
-| **Total** | 112 | 60 | 52 |
+| 1000 pieces | 107 | 54 | 53 |
+| **Total** | 113 | 60 | 53 |
 
 | Type (display series) | Ever owned | Completed | Remaining |
 | --- | ---: | ---: | ---: |
@@ -20,9 +20,9 @@
 | Christmas | 13 | 4 | 9 |
 | Destiny | 28 | 13 | 15 |
 | Imagine… | 2 | 1 | 1 |
-| Mystery | 21 | 12 | 9 |
+| Mystery | 22 | 12 | 10 |
 | What if… | 1 | 0 | 1 |
-| **Total** | 112 | 60 | 52 |
+| **Total** | 113 | 60 | 53 |
 
 <!-- END GENERATED overview -->
 
@@ -2025,6 +2025,24 @@ The 1000-piece group includes multi-puzzle editions (2x1000 and 3x1000) and Orig
 **Box photograph**
 
 <a href="images/box/Wasgij%20-%20Mystery%20-%20No.10%20(1000)%20-%20Box.jpg"><img src="images/box/Wasgij%20-%20Mystery%20-%20No.10%20(1000)%20-%20Box.jpg" alt="Spring has Sprung! box" width="50%"></a>
+
+---
+
+##### No.11 — Childcare!
+
+| Field | Value |
+| --- | --- |
+| Type | Mystery |
+| Number | 11 |
+| Title | Childcare! |
+| Number of pieces | 1000 |
+| Status | **Not completed** |
+
+<!-- Hint box image: https://wasgij.com/cdn/shop/files/19110_Mystery-11-image.jpg -->
+
+**Box photograph**
+
+<a href="images/box/Wasgij%20-%20Mystery%20-%20No.11%20(1000)%20-%20Box.jpg"><img src="images/box/Wasgij%20-%20Mystery%20-%20No.11%20(1000)%20-%20Box.jpg" alt="Childcare! box" width="50%"></a>
 
 ---
 
