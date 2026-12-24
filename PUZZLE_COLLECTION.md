@@ -10,19 +10,19 @@
 | --- | ---: | ---: | ---: |
 | 150 pieces | 5 | 5 | 0 |
 | 500 pieces | 1 | 1 | 0 |
-| 1000 pieces | 108 | 54 | 54 |
-| **Total** | 114 | 60 | 54 |
+| 1000 pieces | 108 | 55 | 53 |
+| **Total** | 114 | 61 | 53 |
 
 | Type (display series) | Ever owned | Completed | Remaining |
 | --- | ---: | ---: | ---: |
 | Original | 46 | 28 | 18 |
 | Back to… | 2 | 2 | 0 |
-| Christmas | 13 | 4 | 9 |
+| Christmas | 13 | 5 | 8 |
 | Destiny | 28 | 13 | 15 |
 | Imagine… | 2 | 1 | 1 |
 | Mystery | 22 | 12 | 10 |
 | What if… | 1 | 0 | 1 |
-| **Total** | 114 | 60 | 54 |
+| **Total** | 114 | 61 | 53 |
 
 <!-- END GENERATED overview -->
 
@@ -1064,13 +1064,17 @@ The 1000-piece group includes multi-puzzle editions (2x1000 and 3x1000) and Orig
 | Number | 01 |
 | Title | Special Delivery |
 | Number of pieces | 1000 |
-| Status | **Not completed** |
+| Status | **Completed** |
 
 <!-- Hint box image: https://wasgij.com/cdn/shop/files/10973_Christmas-1-image.jpg -->
 
 **Box photograph**
 
 <a href="images/box/Wasgij%20-%20Christmas%20-%20No.01%20(1000)%20-%20Box.jpg"><img src="images/box/Wasgij%20-%20Christmas%20-%20No.01%20(1000)%20-%20Box.jpg" alt="Special Delivery box" width="50%"></a>
+
+**Completed puzzle photograph**
+
+[![Special Delivery completed puzzle](images/puzzle/Wasgij%20-%20Christmas%20-%20No.01%20(1000)%20-%20Puzzle.jpg)](images/puzzle/Wasgij%20-%20Christmas%20-%20No.01%20(1000)%20-%20Puzzle.jpg)
 
 ---
 
