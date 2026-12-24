@@ -48,7 +48,7 @@ Use two digits for numeric numbers below 10. Descriptive identifiers (e.g. `No.V
 
 ## Website and hints
 
-The [website](https://matt-owen-81.github.io/wasgij/) defaults to **Owned or previously owned** and can also display editions never owned. The [illustrated collection](PUZZLE_COLLECTION.md) remains owned-only. [Hints](HINTS_COLLECTION.md) distinguishes historical 150-piece artwork; missing official hints are explicitly marked. GitHub Pages publishes main/root with Actions enabled and `.nojekyll`.
+The [website](https://matt-owen-81.github.io/wasgij/) defaults to **Owned or previously owned** and can also display editions never owned. The [illustrated collection](PUZZLE_COLLECTION.md) remains owned-only. [Hints](HINTS_COLLECTION.md) distinguishes historical 150-piece artwork; missing official hints are explicitly marked. See [Pages deployment](#pages-deployment) for the publishing source and checks.
 
 ### Browsing and shopping
 
@@ -77,6 +77,17 @@ Keep IDs through title corrections, reordering and ownership changes. Never recy
 Cards load lazily and open the full-size source when clicked. For Wasgij shop artwork the site requests a 768-pixel width from the publisher. Historical archive URLs remain unchanged. Owned cards with a local primary cover use `images/thumbnails/<Puzzle ID>.webp`. If a preview fails, the site retries the full source, then the archive box when available. Completed photographs are linked directly.
 
 When adding a local primary cover, run `python scripts/thumbnails.py` from the root with Python 3.10+ and Pillow with WebP support. Do this before regenerating the Markdown. Review and commit the new previews with the archive update. Existing files are skipped. If the source changes, review and approve replacement of its preview separately. The script preserves the full frame and aspect ratio, applies EXIF orientation and limits the longest side to 768 pixels without enlarging. It never writes to the source photographs.
+
+### Pages deployment
+
+[Pages build and deployment](https://github.com/Matt-Owen-81/wasgij/actions/workflows/pages-build-test.yml) validates the archive and builds an isolated site. Pull requests only package a preview. The build log reports the uncompressed site size in bytes and the photo count. Archive health measures the original files separately.
+
+The optimised site serves sRGB JPEG copies at quality 85, limited to 2048 px for boxes and 3072 px for puzzles on the longest edge. Untagged photos are treated as sRGB. The repository and illustrated collection retain full-resolution originals. A build of 900 MB or more fails before publication.
+
+1. Keep the existing main/root source until the owner approves the change and manually merges the workflow. Confirm the latest main build passes.
+2. With approval, select **Settings → Pages → Build and deployment → Source → GitHub Actions**. Run **Pages build and deployment** on main. Subsequent pushes to main trigger the workflow automatically.
+3. Confirm the publish step succeeded for the latest main SHA. Check both CSVs, filters, box and puzzle links, and a large photo’s dimensions on the live site. A successful build alone does not confirm publication. If the source is still branch-based or the commit is stale, publication is skipped.
+4. If recovery is needed, correct the build through a reviewed PR and run the latest main. Reverting to main/root requires owner approval and a check that the full archive still fits.
 
 ## Maintenance
 
