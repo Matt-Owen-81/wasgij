@@ -8,21 +8,22 @@
 
 | Piece-count group | Ever owned | Completed | Remaining |
 | --- | ---: | ---: | ---: |
-| 150 pieces | 5 | 5 | 0 |
+| 150 pieces | 6 | 5 | 1 |
 | 500 pieces | 1 | 1 | 0 |
 | 1000 pieces | 108 | 56 | 52 |
-| **Total** | 114 | 62 | 52 |
+| 54 pieces | 1 | 1 | 0 |
+| **Total** | 116 | 63 | 53 |
 
 | Type (display series) | Ever owned | Completed | Remaining |
 | --- | ---: | ---: | ---: |
-| Original | 46 | 28 | 18 |
+| Original | 48 | 29 | 19 |
 | Back to… | 2 | 2 | 0 |
 | Christmas | 13 | 6 | 7 |
 | Destiny | 28 | 13 | 15 |
 | Imagine… | 2 | 1 | 1 |
 | Mystery | 22 | 12 | 10 |
 | What if… | 1 | 0 | 1 |
-| **Total** | 114 | 62 | 52 |
+| **Total** | 116 | 63 | 53 |
 
 <!-- END GENERATED overview -->
 
@@ -32,7 +33,7 @@ The 1000-piece group includes multi-puzzle editions (2x1000 and 3x1000) and Orig
 
 <!-- BEGIN GENERATED puzzles -->
 
-[150 pieces](#150-piece-puzzles) · [500 pieces](#500-piece-puzzles) · [1000 pieces](#1000-piece-puzzles)
+[150 pieces](#150-piece-puzzles) · [500 pieces](#500-piece-puzzles) · [1000 pieces](#1000-piece-puzzles) · [54 pieces](#54-piece-puzzles)
 
 ### 150-piece puzzles
 
@@ -115,6 +116,22 @@ The 1000-piece group includes multi-puzzle editions (2x1000 and 3x1000) and Orig
 **Completed puzzle photograph**
 
 [![Anyone for Tennis! completed puzzle](images/puzzle/Wasgij%20-%20Original%20-%20No.06%20(150)%20-%20Puzzle.jpg)](images/puzzle/Wasgij%20-%20Original%20-%20No.06%20(150)%20-%20Puzzle.jpg)
+
+---
+
+##### No.09 — High and Dry!
+
+| Field | Value |
+| --- | --- |
+| Type | Original |
+| Number | 09 |
+| Title | High and Dry! |
+| Number of pieces | 150 |
+| Status | **Not completed** |
+
+**Box photograph**
+
+<a href="images/box/Wasgij%20-%20Original%20-%20No.09%20(150)%20-%20Box.jpg"><img src="images/box/Wasgij%20-%20Original%20-%20No.09%20(150)%20-%20Box.jpg" alt="High and Dry! box" width="50%"></a>
 
 ---
 
@@ -2369,6 +2386,32 @@ The 1000-piece group includes multi-puzzle editions (2x1000 and 3x1000) and Orig
 **Box photograph**
 
 <a href="images/box/Wasgij%20-%20What%20if%E2%80%A6%20-%20No.01%20(1000)%20-%20Box.jpg"><img src="images/box/Wasgij%20-%20What%20if%E2%80%A6%20-%20No.01%20(1000)%20-%20Box.jpg" alt="...money grew on trees? box" width="50%"></a>
+
+---
+
+### 54-piece puzzles
+
+#### Original
+
+##### No.01 — Weed-Killer!
+
+| Field | Value |
+| --- | --- |
+| Type | Original |
+| Number | 01 |
+| Title | Weed-Killer! |
+| Number of pieces | 54 |
+| Status | **Completed** |
+
+**Box photograph**
+
+<a href="images/box/Wasgij%20-%20Original%20-%20No.01%20(54)%20-%20Box.jpg"><img src="images/box/Wasgij%20-%20Original%20-%20No.01%20(54)%20-%20Box.jpg" alt="Weed-Killer! box" width="50%"></a>
+
+**Completed puzzle photograph**
+
+[![Weed-Killer! completed puzzle](images/puzzle/Wasgij%20-%20Original%20-%20No.01%20(54)%20-%20Puzzle.jpg)](images/puzzle/Wasgij%20-%20Original%20-%20No.01%20(54)%20-%20Puzzle.jpg)
+
+**Notes:** Completed with daughter.
 
 ---
 

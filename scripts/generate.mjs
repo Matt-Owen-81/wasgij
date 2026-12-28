@@ -58,7 +58,7 @@ export function generate(readme, collection, owned, catalogue) {
   readme = replaceRegion(readme,'statistics',stats+(partial.length?'\n\n**Partially completed** — '+partial.join(', '):''));
 
   // Inventory is already validated in display-series and natural number order.
-  const order = ['150','240','500','1000','24x54','500/500/1000'];
+  const order = ['150','240','500','1000','54','24x54','500/500/1000'];
   const groups = [...new Set(owned.map(r=>r.group))].sort((a,b)=>
     (order.includes(a)?order.indexOf(a):order.length)-(order.includes(b)?order.indexOf(b):order.length) ||
     a.localeCompare(b,'en',{numeric:true}));

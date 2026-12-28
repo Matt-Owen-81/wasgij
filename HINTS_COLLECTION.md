@@ -1,6 +1,6 @@
 # Wasgij hints collection
 
-Start with the **box image**. Most puzzles have two hints where available. Pieces of Evidence groups six hints by component. Advent calendars show artwork only. Shared artwork has one entry across editions, including Retro reissues. Distinct owned 150-piece designs have separate entries and use archive photographs where needed.
+Start with the **box image**. Most puzzles have two hints where available. Pieces of Evidence groups six hints by component. Advent calendars show artwork only. Shared artwork has one entry across editions, including Retro reissues. Distinct owned 54- and 150-piece designs have separate entries and use archive photographs where needed.
 
 The two Volume 1 collector's boxes are documented in the [illustrated collection](PUZZLE_COLLECTION.md) without dedicated hint sets. See the [catalogue](catalogue.csv) for editions and the [inventory](inventory.csv) for current and past ownership. Historical verification comments in the Markdown source preserve prior checks and notes. They describe the earlier review, so current artwork and availability are shown in each entry.
 
@@ -11,7 +11,7 @@ The two Volume 1 collector's boxes are documented in the [illustrated collection
 
 ## Original
 
-The Original and Retro Original editions are grouped here by puzzle artwork, when the artwork matches. Distinct 150-piece artwork is listed separately.
+The Original and Retro Original editions are grouped here by puzzle artwork, when the artwork matches. Distinct 54- and 150-piece artwork is listed separately.
 
 ### No.01 — Sunday Drivers!
 
@@ -504,6 +504,16 @@ The Original and Retro Original editions are grouped here by puzzle artwork, whe
 | <a href="https://wasgij.com/cdn/shop/files/1110100902_1_2_1.png"><img src="https://wasgij.com/cdn/shop/files/1110100902_1_2_1.png" alt="Original 49 box image" width="250"></a> | <a href="https://wasgij.com/cdn/shop/files/1110100902_4Hints_960x684_7fa14621-9adb-46ee-ac57-7333e0352f65.png"><img src="https://wasgij.com/cdn/shop/files/1110100902_4Hints_960x684_7fa14621-9adb-46ee-ac57-7333e0352f65.png" alt="Original 49 hint 1" width="250"></a> | <a href="https://wasgij.com/cdn/shop/files/1110100902_5Hints_960x684_2952f9be-4907-4f23-afdc-e4a739c6a8a4.png"><img src="https://wasgij.com/cdn/shop/files/1110100902_5Hints_960x684_2952f9be-4907-4f23-afdc-e4a739c6a8a4.png" alt="Original 49 hint 2" width="250"></a> |
 
 
+### No.50 — Moon Landing Madness!
+
+<!-- Checked 2026-12-28: official product page lists SS 2027, Coming Soon; box artwork and both hint URLs from publisher page. -->
+
+[Official puzzle page and hints](https://wasgij.com/collections/archive/products/wasgij-original-50-moon-landing-madness-1000-pieces)
+
+| Box image (main clue) | Hint 1 | Hint 2 |
+| --- | --- | --- |
+| <a href="https://wasgij.com/cdn/shop/files/1110101161_01_CT_01.jpg"><img src="https://wasgij.com/cdn/shop/files/1110101161_01_CT_01.jpg" alt="Original 50 box image" width="250"></a> | <a href="https://wasgij.com/cdn/shop/files/1110101161_4Hints_960x684_3d29e25d-82a9-4669-8395-aebdfd154112.png"><img src="https://wasgij.com/cdn/shop/files/1110101161_4Hints_960x684_3d29e25d-82a9-4669-8395-aebdfd154112.png" alt="Original 50 hint 1" width="250"></a> | <a href="https://wasgij.com/cdn/shop/files/1110101161_5Hints_960x684_ec47afcd-10b3-41fc-9e78-b9d4a1be815d.png"><img src="https://wasgij.com/cdn/shop/files/1110101161_5Hints_960x684_ec47afcd-10b3-41fc-9e78-b9d4a1be815d.png" alt="Original 50 hint 2" width="250"></a> |
+
 ### Special — Mickey's Party!
 
 <!-- Historical verification: Validated by user | Special edition; not a numbered Original puzzle -->
@@ -523,6 +533,12 @@ The Original and Retro Original editions are grouped here by puzzle artwork, whe
 | Box image (main clue) | Hint 1 | Hint 2 |
 | --- | --- | --- |
 | <a href="https://wasgij.com/cdn/shop/files/1110100508_1_2.png"><img src="https://wasgij.com/cdn/shop/files/1110100508_1_2.png" alt="Efteling box image" width="250"></a> | <a href="https://wasgij.com/cdn/shop/files/1110100508_hint_01.jpg"><img src="https://wasgij.com/cdn/shop/files/1110100508_hint_01.jpg" alt="Efteling hint 1" width="250"></a> | <a href="https://wasgij.com/cdn/shop/files/1110100508_hint_02.jpg"><img src="https://wasgij.com/cdn/shop/files/1110100508_hint_02.jpg" alt="Efteling hint 2" width="250"></a> |
+
+### No.01 — Weed-Killer! (54 pieces)
+
+Checked 2026-12-28: historical edition; title confirmed by supplied box photograph (Falcon item 01987/1). Archive box photograph (main clue). Not found in the current official archive; separate official Hint 1 and Hint 2 not verified.
+
+<a href="images/box/Wasgij%20-%20Original%20-%20No.01%20(54)%20-%20Box.jpg"><img src="images/box/Wasgij%20-%20Original%20-%20No.01%20(54)%20-%20Box.jpg" alt="Weed-Killer! box" width="250"></a>
 
 ### No.02 — Picnic Panic! (150 pieces)
 
@@ -547,6 +563,12 @@ Historical edition; archive box photograph (main clue). Official Hint 1 and Hint
 Historical edition; archive box photograph (main clue). Official Hint 1 and Hint 2 not verified.
 
 <a href="images/box/Wasgij%20-%20Original%20-%20No.06%20(150)%20-%20Box.jpg"><img src="images/box/Wasgij%20-%20Original%20-%20No.06%20(150)%20-%20Box.jpg" alt="Anyone for Tennis! box" width="250"></a>
+
+### No.09 — High and Dry! (150 pieces)
+
+Checked 2026-12-28: historical edition; title confirmed by supplied box photograph. Archive box photograph (main clue). Not found in the current official archive; separate official Hint 1 and Hint 2 not verified.
+
+<a href="images/box/Wasgij%20-%20Original%20-%20No.09%20(150)%20-%20Box.jpg"><img src="images/box/Wasgij%20-%20Original%20-%20No.09%20(150)%20-%20Box.jpg" alt="High and Dry! box" width="250"></a>
 
 
 ## Back to…
@@ -1263,6 +1285,16 @@ All four currently catalogued Junior puzzles (240 pieces). Official publisher ar
 | Box image (main clue) | Hint 1 | Hint 2 |
 | --- | --- | --- |
 | <a href="https://wasgij.com/cdn/shop/files/1110100908_1_2.png"><img src="https://wasgij.com/cdn/shop/files/1110100908_1_2.png" alt="Junior No.04 box image" width="250"></a> | <a href="https://wasgij.com/cdn/shop/files/1110100908_4Hints_960x664_0a74b950-8fd4-457c-963a-7d82821912f3.png"><img src="https://wasgij.com/cdn/shop/files/1110100908_4Hints_960x664_0a74b950-8fd4-457c-963a-7d82821912f3.png" alt="Junior No.04 hint 1" width="250"></a> | <a href="https://wasgij.com/cdn/shop/files/1110100908_5Hints_960x664_b367364b-c3c2-4c26-893c-27bdc8302f68.png"><img src="https://wasgij.com/cdn/shop/files/1110100908_5Hints_960x664_b367364b-c3c2-4c26-893c-27bdc8302f68.png" alt="Junior No.04 hint 2" width="250"></a> |
+### No.05 — Ancient Antics!
+
+<!-- Checked 2026-12-28: official product page lists SS 2027, Coming Soon; box artwork and both hint URLs from publisher page. -->
+
+[Official puzzle page and hints](https://wasgij.com/collections/archive/products/wasgij-junior-5-ancient-antics-240-pieces)
+
+| Box image (main clue) | Hint 1 | Hint 2 |
+| --- | --- | --- |
+| <a href="https://wasgij.com/cdn/shop/files/1110101185_01_CT_01.jpg"><img src="https://wasgij.com/cdn/shop/files/1110101185_01_CT_01.jpg" alt="Junior 05 box image" width="250"></a> | <a href="https://wasgij.com/cdn/shop/files/1110101185_4Hints_960x664_ce6bff0d-4c20-4191-beb9-305de616da78.png"><img src="https://wasgij.com/cdn/shop/files/1110101185_4Hints_960x664_ce6bff0d-4c20-4191-beb9-305de616da78.png" alt="Junior 05 hint 1" width="250"></a> | <a href="https://wasgij.com/cdn/shop/files/1110101185_5Hints_960x664_bd47ba9c-5672-40cf-bd5d-0ff6be81664b.png"><img src="https://wasgij.com/cdn/shop/files/1110101185_5Hints_960x664_bd47ba9c-5672-40cf-bd5d-0ff6be81664b.png" alt="Junior 05 hint 2" width="250"></a> |
+
 
 ## Mystery
 
@@ -1578,6 +1610,16 @@ The Mystery and Retro Mystery editions are grouped here by puzzle artwork, regar
 | --- | --- | --- |
 | <a href="https://wasgij.com/cdn/shop/files/1110100903_1_2_1.png"><img src="https://wasgij.com/cdn/shop/files/1110100903_1_2_1.png" alt="Mystery 31 box image" width="250"></a> | <a href="https://wasgij.com/cdn/shop/files/1110100903_4Hints_960x684_86b7e96f-08df-4769-a1f7-f797e178dbf6.png"><img src="https://wasgij.com/cdn/shop/files/1110100903_4Hints_960x684_86b7e96f-08df-4769-a1f7-f797e178dbf6.png" alt="Mystery 31 hint 1" width="250"></a> | <a href="https://wasgij.com/cdn/shop/files/1110100903_5Hints_960x684_3160750b-c1e1-42f0-8fd8-92cfdb519d0d.png"><img src="https://wasgij.com/cdn/shop/files/1110100903_5Hints_960x684_3160750b-c1e1-42f0-8fd8-92cfdb519d0d.png" alt="Mystery 31 hint 2" width="250"></a> |
 
+### No.32 — Big Night Out!
+
+<!-- Checked 2026-12-28: official product page lists SS 2027, Coming Soon; box artwork and both hint URLs from publisher page. -->
+
+[Official puzzle page and hints](https://wasgij.com/collections/archive/products/wasgij-mystery-32-big-night-out-1000-pieces)
+
+| Box image (main clue) | Hint 1 | Hint 2 |
+| --- | --- | --- |
+| <a href="https://wasgij.com/cdn/shop/files/1110101162_01_CT_01.jpg"><img src="https://wasgij.com/cdn/shop/files/1110101162_01_CT_01.jpg" alt="Mystery 32 box image" width="250"></a> | <a href="https://wasgij.com/cdn/shop/files/1110101162_4Hints_960x684_1a4b76d8-e692-4dcb-afa5-4c929718f1b8.png"><img src="https://wasgij.com/cdn/shop/files/1110101162_4Hints_960x684_1a4b76d8-e692-4dcb-afa5-4c929718f1b8.png" alt="Mystery 32 hint 1" width="250"></a> | <a href="https://wasgij.com/cdn/shop/files/1110101162_5Hints_960x684_eecad3a9-2c1f-455d-bc71-108cc0050eb1.png"><img src="https://wasgij.com/cdn/shop/files/1110101162_5Hints_960x684_eecad3a9-2c1f-455d-bc71-108cc0050eb1.png" alt="Mystery 32 hint 2" width="250"></a> |
+
 ### Special — World of Wonders!
 
 <!-- Historical verification: Validated by user -->
@@ -1589,6 +1631,16 @@ The Mystery and Retro Mystery editions are grouped here by puzzle artwork, regar
 | Box image (main clue) | Hint 1 | Hint 2 |
 | --- | --- | --- |
 | <a href="https://wasgij.com/cdn/shop/files/1110100703_1_2.png"><img src="https://wasgij.com/cdn/shop/files/1110100703_1_2.png" alt="Mystery Efteling box image" width="250"></a> | <a href="https://wasgij.com/cdn/shop/files/1110100703_Mystery-Efteling-Hint-1.jpg"><img src="https://wasgij.com/cdn/shop/files/1110100703_Mystery-Efteling-Hint-1.jpg" alt="Mystery Efteling hint 1" width="250"></a> | <a href="https://wasgij.com/cdn/shop/files/1110100703_Mystery-Efteling-Hint-2.jpg"><img src="https://wasgij.com/cdn/shop/files/1110100703_Mystery-Efteling-Hint-2.jpg" alt="Mystery Efteling hint 2" width="250"></a> |
+### Special — Wing and a Miss!
+
+<!-- Checked 2026-12-28: official product page lists SS 2027, Coming Soon; box artwork and both hint URLs from publisher page. -->
+
+[Official puzzle page and hints](https://wasgij.com/collections/archive/products/wasgij-mystery-wallace-gromit-wing-and-a-miss-1000-pieces)
+
+| Box image (main clue) | Hint 1 | Hint 2 |
+| --- | --- | --- |
+| <a href="https://wasgij.com/cdn/shop/files/1110101186_01_CT_01.jpg"><img src="https://wasgij.com/cdn/shop/files/1110101186_01_CT_01.jpg" alt="Mystery Wallace & Gromit box image" width="250"></a> | <a href="https://wasgij.com/cdn/shop/files/1110101186_4Hints_960x684_a7602337-de46-4965-9df9-ab2203b8760d.png"><img src="https://wasgij.com/cdn/shop/files/1110101186_4Hints_960x684_a7602337-de46-4965-9df9-ab2203b8760d.png" alt="Mystery Wallace & Gromit hint 1" width="250"></a> | <a href="https://wasgij.com/cdn/shop/files/1110101186_5Hints_960x684_e71226f8-2058-4b25-9f92-7ea50e523a82.png"><img src="https://wasgij.com/cdn/shop/files/1110101186_5Hints_960x684_e71226f8-2058-4b25-9f92-7ea50e523a82.png" alt="Mystery Wallace & Gromit hint 2" width="250"></a> |
+
 
 ## Pieces of Evidence
 

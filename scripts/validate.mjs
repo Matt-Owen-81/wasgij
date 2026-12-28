@@ -11,7 +11,7 @@ function check(ok, message) {
   if (!ok) errors.push(message);
 }
 const series = ['Original','Back to…','Christmas','Destiny','Imagine…','Junior','Mystery','Pieces of Evidence','What if…'];
-const sizes = ['150','240','500','1000','1500','2x1000','3x1000','24x54','500/500/1000',''];
+const sizes = ['54','150','240','500','1000','1500','2x1000','3x1000','24x54','500/500/1000',''];
 const natural = (a,b) => a.localeCompare(b,'en',{numeric:true});
 const numeric = n => /^\d+$/.test(n);
 function compare(a,b) {
@@ -86,7 +86,7 @@ for (const r of owned) {
   const ref = catalogue.get(r.id);
   check(ref ? ref.t===r.t && ref.uid===r.uid : !r.t && !known.some(k=>k.uid===r.uid), 'Catalogue mismatch '+r.id+' '+r.t);
 }
-for (const r of known) check(r.p!=='150'||inventory.has(r.id),'Unowned mini '+r.id);
+for (const r of known) check(!['54','150'].includes(r.p)||inventory.has(r.id),'Unowned mini '+r.id);
 
 // Use the exact on-disk spelling even on case-insensitive filesystems.
 const files = new Set(fs.readdirSync('images',{recursive:true,withFileTypes:true})
@@ -133,9 +133,9 @@ for (const block of hints.split(/(?=^#{2,3} )/m)) {
   if (line.startsWith('## ')) display = line.slice(3);
   if (!line.startsWith('### ')) continue;
   const [label,title] = line.slice(4).split(' — ');
-  const mini = title?.endsWith(' (150 pieces)');
-  const matches = known.filter(r=>r.display===display && r.t===title?.replace(/ \(150 pieces\)$/,'') &&
-    (r.p==='150')===mini && (label==='Special' ? !numeric(r.n)||r.s==='15th Anniversary' : label.replace(/^No\./,'')===r.n));
+  const mini = title?.match(/ \((54|150) pieces\)$/)?.[1];
+  const matches = known.filter(r=>r.display===display && r.t===title?.replace(/ \((54|150) pieces\)$/,'') &&
+    (mini ? r.p===mini : !['54','150'].includes(r.p)) && (label==='Special' ? !numeric(r.n)||r.s==='15th Anniversary' : label.replace(/^No\./,'')===r.n));
   check(matches.length && block.includes('<img '),'Unmatched hint or missing artwork '+line);
   const art = matches[0]?.art;
   check(!artworkIds.has(art),'Different artwork shares ID '+art+' '+line);
