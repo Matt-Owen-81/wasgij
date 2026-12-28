@@ -6,7 +6,7 @@
 
 <!-- BEGIN GENERATED statistics -->
 
-**116 ever owned** out of **183 known editions**, with **67 never owned**. Of the archived boxes, **63 count towards completion (54.3%)** and **53 have no standard completion photo**. Partial sets count once. The catalogue grows as editions are verified.
+**116 ever owned** out of **183 known editions**, with **67 never owned**. Of the archived boxes, **64 count towards completion (55.2%)** and **52 have no standard completion photo**. Partial sets count once. The catalogue grows as editions are verified.
 
 **Partially completed** — Original No.21 Football Fever! (1 of 2)
 
