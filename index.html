@@ -88,7 +88,7 @@
 let puzzles=[],selected='All';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const seriesOrder=['Original','Back to…','Christmas','Destiny','Imagine…','Junior','Mystery','Pieces of Evidence','What if…'];
-const groupOrder=['150','240','500','1000','24x54','500/500/1000'];
+const groupOrder=['150','240','500','1000','54','24x54','500/500/1000'];
 function csv(text){
   const rows=[];let row=[],v='',quoted=false;
   for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'){if(quoted&&text[i+1]==='"'){v+='"';i++;}else quoted=!quoted;}else if(!quoted&&(c===','||c==='\n')){row.push(v.replace(/\r$/,''));v='';if(c==='\n'){if(row.some(Boolean))rows.push(row);row=[];}}else v+=c;}
